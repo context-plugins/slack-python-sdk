@@ -54,8 +54,8 @@ class Chat:
             ts: Timestamp of the message to be deleted.
             channel: Channel containing the message to be deleted.
             as_user: Pass true to delete the message as the authed user with ``chat:write:user`` scope. `Bot users
-                </bot-users>`__ in this context are considered authed users. If unused or false, the message will be
-                deleted with ``chat:write:bot`` scope.
+                <https://api.slack.com/bot-users>`__ in this context are considered authed users. If unused or false,
+                the message will be deleted with ``chat:write:bot`` scope.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -88,8 +88,8 @@ class Chat:
             channel: The channel the scheduled_message is posting to
             scheduled_message_id: ``scheduled_message_id`` returned from call to chat.scheduleMessage
             as_user: Pass true to delete the message as the authed user with ``chat:write:user`` scope. `Bot users
-                </bot-users>`__ in this context are considered authed users. If unused or false, the message will be
-                deleted with ``chat:write:bot`` scope.
+                <https://api.slack.com/bot-users>`__ in this context are considered authed users. If unused or false,
+                the message will be deleted with ``chat:write:bot`` scope.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -348,9 +348,9 @@ class Chat:
                 below <#text_usage>`__ for more detail.
             post_at: Unix EPOCH timestamp of time in future to send the message.
             parse: Change how messages are treated. Defaults to ``none``. See `chat.postMessage
-                <chat.postMessage#formatting>`__.
+                <https://api.slack.com/methods/chat.postMessage#formatting>`__.
             as_user: Pass true to post the message as the authed user, instead of as a bot. Defaults to false. See
-                `chat.postMessage <chat.postMessage#authorship>`__.
+                `chat.postMessage <https://api.slack.com/methods/chat.postMessage#authorship>`__.
             link_names: Find and link channel names and usernames.
             attachments: A JSON-based array of structured attachments, presented as a URL-encoded string.
             blocks: A JSON-based array of structured blocks, presented as a URL-encoded string.
@@ -504,22 +504,23 @@ class Chat:
             content_type: Value sent with the request.
             channel: Channel containing the message to be updated.
             ts: Timestamp of the message to be updated.
-            as_user: Pass true to update the message as the authed user. `Bot users </bot-users>`__ in this context are
-                considered authed users.
+            as_user: Pass true to update the message as the authed user. `Bot users <https://api.slack.com/bot-users>`__
+                in this context are considered authed users.
             attachments: A JSON-based array of structured attachments, presented as a URL-encoded string. This field is
                 required when not presenting ``text``. If you don't include this field, the message's previous
                 ``attachments`` will be retained. To remove previous ``attachments``, include an empty array for this
                 field.
-            blocks: A JSON-based array of `structured blocks </block-kit/building>`__, presented as a URL-encoded
-                string. If you don't include this field, the message's previous ``blocks`` will be retained. To remove
-                previous ``blocks``, include an empty array for this field.
+            blocks: A JSON-based array of `structured blocks <https://api.slack.com/block-kit/building>`__, presented as
+                a URL-encoded string. If you don't include this field, the message's previous ``blocks`` will be
+                retained. To remove previous ``blocks``, include an empty array for this field.
             link_names: Find and link channel names and usernames. Defaults to ``none``. If you do not specify a value
                 for this field, the original value set for the message will be overwritten with the default, ``none``.
             parse: Change how messages are treated. Defaults to ``client``, unlike ``chat.postMessage``. Accepts either
                 ``none`` or ``full``. If you do not specify a value for this field, the original value set for the
                 message will be overwritten with the default, ``client``.
-            text: New text for the message, using the `default formatting rules </reference/surfaces/formatting>`__.
-                It's not required when presenting ``blocks`` or ``attachments``.
+            text: New text for the message, using the `default formatting rules
+                <https://api.slack.com/reference/surfaces/formatting>`__. It's not required when presenting ``blocks``
+                or ``attachments``.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -571,8 +572,8 @@ class AsyncChat:
             ts: Timestamp of the message to be deleted.
             channel: Channel containing the message to be deleted.
             as_user: Pass true to delete the message as the authed user with ``chat:write:user`` scope. `Bot users
-                </bot-users>`__ in this context are considered authed users. If unused or false, the message will be
-                deleted with ``chat:write:bot`` scope.
+                <https://api.slack.com/bot-users>`__ in this context are considered authed users. If unused or false,
+                the message will be deleted with ``chat:write:bot`` scope.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -605,8 +606,8 @@ class AsyncChat:
             channel: The channel the scheduled_message is posting to
             scheduled_message_id: ``scheduled_message_id`` returned from call to chat.scheduleMessage
             as_user: Pass true to delete the message as the authed user with ``chat:write:user`` scope. `Bot users
-                </bot-users>`__ in this context are considered authed users. If unused or false, the message will be
-                deleted with ``chat:write:bot`` scope.
+                <https://api.slack.com/bot-users>`__ in this context are considered authed users. If unused or false,
+                the message will be deleted with ``chat:write:bot`` scope.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -865,9 +866,9 @@ class AsyncChat:
                 below <#text_usage>`__ for more detail.
             post_at: Unix EPOCH timestamp of time in future to send the message.
             parse: Change how messages are treated. Defaults to ``none``. See `chat.postMessage
-                <chat.postMessage#formatting>`__.
+                <https://api.slack.com/methods/chat.postMessage#formatting>`__.
             as_user: Pass true to post the message as the authed user, instead of as a bot. Defaults to false. See
-                `chat.postMessage <chat.postMessage#authorship>`__.
+                `chat.postMessage <https://api.slack.com/methods/chat.postMessage#authorship>`__.
             link_names: Find and link channel names and usernames.
             attachments: A JSON-based array of structured attachments, presented as a URL-encoded string.
             blocks: A JSON-based array of structured blocks, presented as a URL-encoded string.
@@ -1021,22 +1022,23 @@ class AsyncChat:
             content_type: Value sent with the request.
             channel: Channel containing the message to be updated.
             ts: Timestamp of the message to be updated.
-            as_user: Pass true to update the message as the authed user. `Bot users </bot-users>`__ in this context are
-                considered authed users.
+            as_user: Pass true to update the message as the authed user. `Bot users <https://api.slack.com/bot-users>`__
+                in this context are considered authed users.
             attachments: A JSON-based array of structured attachments, presented as a URL-encoded string. This field is
                 required when not presenting ``text``. If you don't include this field, the message's previous
                 ``attachments`` will be retained. To remove previous ``attachments``, include an empty array for this
                 field.
-            blocks: A JSON-based array of `structured blocks </block-kit/building>`__, presented as a URL-encoded
-                string. If you don't include this field, the message's previous ``blocks`` will be retained. To remove
-                previous ``blocks``, include an empty array for this field.
+            blocks: A JSON-based array of `structured blocks <https://api.slack.com/block-kit/building>`__, presented as
+                a URL-encoded string. If you don't include this field, the message's previous ``blocks`` will be
+                retained. To remove previous ``blocks``, include an empty array for this field.
             link_names: Find and link channel names and usernames. Defaults to ``none``. If you do not specify a value
                 for this field, the original value set for the message will be overwritten with the default, ``none``.
             parse: Change how messages are treated. Defaults to ``client``, unlike ``chat.postMessage``. Accepts either
                 ``none`` or ``full``. If you do not specify a value for this field, the original value set for the
                 message will be overwritten with the default, ``client``.
-            text: New text for the message, using the `default formatting rules </reference/surfaces/formatting>`__.
-                It's not required when presenting ``blocks`` or ``attachments``.
+            text: New text for the message, using the `default formatting rules
+                <https://api.slack.com/reference/surfaces/formatting>`__. It's not required when presenting ``blocks``
+                or ``attachments``.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -1085,8 +1087,8 @@ class ChatWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             ts: Timestamp of the message to be deleted.
             channel: Channel containing the message to be deleted.
             as_user: Pass true to delete the message as the authed user with ``chat:write:user`` scope. `Bot users
-                </bot-users>`__ in this context are considered authed users. If unused or false, the message will be
-                deleted with ``chat:write:bot`` scope.
+                <https://api.slack.com/bot-users>`__ in this context are considered authed users. If unused or false,
+                the message will be deleted with ``chat:write:bot`` scope.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -1129,8 +1131,8 @@ class ChatWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             channel: The channel the scheduled_message is posting to
             scheduled_message_id: ``scheduled_message_id`` returned from call to chat.scheduleMessage
             as_user: Pass true to delete the message as the authed user with ``chat:write:user`` scope. `Bot users
-                </bot-users>`__ in this context are considered authed users. If unused or false, the message will be
-                deleted with ``chat:write:bot`` scope.
+                <https://api.slack.com/bot-users>`__ in this context are considered authed users. If unused or false,
+                the message will be deleted with ``chat:write:bot`` scope.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -1180,7 +1182,9 @@ class ChatWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             http_method="GET",
             url_template=self._server.default("/chat.getPermalink"),
             query_params=[
-                param[str]("token", token), param[str]("channel", channel), param[str]("message_ts", message_ts)
+                param[str]("token", token),
+                param[str]("channel", channel),
+                param[str]("message_ts", message_ts),
             ],
             headers=[param[ContentTypeOrStr]("Content-Type", content_type)],
             auth_scheme=self._auth.slack_auth,
@@ -1419,9 +1423,9 @@ class ChatWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
                 below <#text_usage>`__ for more detail.
             post_at: Unix EPOCH timestamp of time in future to send the message.
             parse: Change how messages are treated. Defaults to ``none``. See `chat.postMessage
-                <chat.postMessage#formatting>`__.
+                <https://api.slack.com/methods/chat.postMessage#formatting>`__.
             as_user: Pass true to post the message as the authed user, instead of as a bot. Defaults to false. See
-                `chat.postMessage <chat.postMessage#authorship>`__.
+                `chat.postMessage <https://api.slack.com/methods/chat.postMessage#authorship>`__.
             link_names: Find and link channel names and usernames.
             attachments: A JSON-based array of structured attachments, presented as a URL-encoded string.
             blocks: A JSON-based array of structured blocks, presented as a URL-encoded string.
@@ -1586,22 +1590,23 @@ class ChatWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             content_type: Value sent with the request.
             channel: Channel containing the message to be updated.
             ts: Timestamp of the message to be updated.
-            as_user: Pass true to update the message as the authed user. `Bot users </bot-users>`__ in this context are
-                considered authed users.
+            as_user: Pass true to update the message as the authed user. `Bot users <https://api.slack.com/bot-users>`__
+                in this context are considered authed users.
             attachments: A JSON-based array of structured attachments, presented as a URL-encoded string. This field is
                 required when not presenting ``text``. If you don't include this field, the message's previous
                 ``attachments`` will be retained. To remove previous ``attachments``, include an empty array for this
                 field.
-            blocks: A JSON-based array of `structured blocks </block-kit/building>`__, presented as a URL-encoded
-                string. If you don't include this field, the message's previous ``blocks`` will be retained. To remove
-                previous ``blocks``, include an empty array for this field.
+            blocks: A JSON-based array of `structured blocks <https://api.slack.com/block-kit/building>`__, presented as
+                a URL-encoded string. If you don't include this field, the message's previous ``blocks`` will be
+                retained. To remove previous ``blocks``, include an empty array for this field.
             link_names: Find and link channel names and usernames. Defaults to ``none``. If you do not specify a value
                 for this field, the original value set for the message will be overwritten with the default, ``none``.
             parse: Change how messages are treated. Defaults to ``client``, unlike ``chat.postMessage``. Accepts either
                 ``none`` or ``full``. If you do not specify a value for this field, the original value set for the
                 message will be overwritten with the default, ``client``.
-            text: New text for the message, using the `default formatting rules </reference/surfaces/formatting>`__.
-                It's not required when presenting ``blocks`` or ``attachments``.
+            text: New text for the message, using the `default formatting rules
+                <https://api.slack.com/reference/surfaces/formatting>`__. It's not required when presenting ``blocks``
+                or ``attachments``.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -1651,8 +1656,8 @@ class AsyncChatWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             ts: Timestamp of the message to be deleted.
             channel: Channel containing the message to be deleted.
             as_user: Pass true to delete the message as the authed user with ``chat:write:user`` scope. `Bot users
-                </bot-users>`__ in this context are considered authed users. If unused or false, the message will be
-                deleted with ``chat:write:bot`` scope.
+                <https://api.slack.com/bot-users>`__ in this context are considered authed users. If unused or false,
+                the message will be deleted with ``chat:write:bot`` scope.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -1695,8 +1700,8 @@ class AsyncChatWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             channel: The channel the scheduled_message is posting to
             scheduled_message_id: ``scheduled_message_id`` returned from call to chat.scheduleMessage
             as_user: Pass true to delete the message as the authed user with ``chat:write:user`` scope. `Bot users
-                </bot-users>`__ in this context are considered authed users. If unused or false, the message will be
-                deleted with ``chat:write:bot`` scope.
+                <https://api.slack.com/bot-users>`__ in this context are considered authed users. If unused or false,
+                the message will be deleted with ``chat:write:bot`` scope.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -1746,7 +1751,9 @@ class AsyncChatWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             http_method="GET",
             url_template=self._server.default("/chat.getPermalink"),
             query_params=[
-                param[str]("token", token), param[str]("channel", channel), param[str]("message_ts", message_ts)
+                param[str]("token", token),
+                param[str]("channel", channel),
+                param[str]("message_ts", message_ts),
             ],
             headers=[param[ContentTypeOrStr]("Content-Type", content_type)],
             auth_scheme=self._auth.slack_auth,
@@ -1985,9 +1992,9 @@ class AsyncChatWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
                 below <#text_usage>`__ for more detail.
             post_at: Unix EPOCH timestamp of time in future to send the message.
             parse: Change how messages are treated. Defaults to ``none``. See `chat.postMessage
-                <chat.postMessage#formatting>`__.
+                <https://api.slack.com/methods/chat.postMessage#formatting>`__.
             as_user: Pass true to post the message as the authed user, instead of as a bot. Defaults to false. See
-                `chat.postMessage <chat.postMessage#authorship>`__.
+                `chat.postMessage <https://api.slack.com/methods/chat.postMessage#authorship>`__.
             link_names: Find and link channel names and usernames.
             attachments: A JSON-based array of structured attachments, presented as a URL-encoded string.
             blocks: A JSON-based array of structured blocks, presented as a URL-encoded string.
@@ -2152,22 +2159,23 @@ class AsyncChatWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             content_type: Value sent with the request.
             channel: Channel containing the message to be updated.
             ts: Timestamp of the message to be updated.
-            as_user: Pass true to update the message as the authed user. `Bot users </bot-users>`__ in this context are
-                considered authed users.
+            as_user: Pass true to update the message as the authed user. `Bot users <https://api.slack.com/bot-users>`__
+                in this context are considered authed users.
             attachments: A JSON-based array of structured attachments, presented as a URL-encoded string. This field is
                 required when not presenting ``text``. If you don't include this field, the message's previous
                 ``attachments`` will be retained. To remove previous ``attachments``, include an empty array for this
                 field.
-            blocks: A JSON-based array of `structured blocks </block-kit/building>`__, presented as a URL-encoded
-                string. If you don't include this field, the message's previous ``blocks`` will be retained. To remove
-                previous ``blocks``, include an empty array for this field.
+            blocks: A JSON-based array of `structured blocks <https://api.slack.com/block-kit/building>`__, presented as
+                a URL-encoded string. If you don't include this field, the message's previous ``blocks`` will be
+                retained. To remove previous ``blocks``, include an empty array for this field.
             link_names: Find and link channel names and usernames. Defaults to ``none``. If you do not specify a value
                 for this field, the original value set for the message will be overwritten with the default, ``none``.
             parse: Change how messages are treated. Defaults to ``client``, unlike ``chat.postMessage``. Accepts either
                 ``none`` or ``full``. If you do not specify a value for this field, the original value set for the
                 message will be overwritten with the default, ``client``.
-            text: New text for the message, using the `default formatting rules </reference/surfaces/formatting>`__.
-                It's not required when presenting ``blocks`` or ``attachments``.
+            text: New text for the message, using the `default formatting rules
+                <https://api.slack.com/reference/surfaces/formatting>`__. It's not required when presenting ``blocks``
+                or ``attachments``.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 

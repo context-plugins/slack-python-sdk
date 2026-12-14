@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from pydantic import EmailStr
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
@@ -14,8 +15,8 @@ class Userprofileobject(SdkBaseModel):
     bot_id: Optional[str] = UNSET
     display_name: str
     display_name_normalized: str
-    email: OptionalNullable[str] = UNSET
-    fields: list[Any] | None
+    email: OptionalNullable[EmailStr] = UNSET
+    fields: list[dict[str, Any]] | None
     first_name: OptionalNullable[str] = UNSET
     guest_expiration_ts: OptionalNullable[int] = UNSET
     guest_invited_by: OptionalNullable[str] = UNSET
@@ -61,8 +62,8 @@ class UserprofileobjectDict(TypedDict):
     bot_id: NotRequired[str]
     display_name: str
     display_name_normalized: str
-    email: NotRequired[str | None]
-    fields: list[Any] | None
+    email: NotRequired[EmailStr | None]
+    fields: list[dict[str, Any]] | None
     first_name: NotRequired[str | None]
     guest_expiration_ts: NotRequired[int | None]
     guest_invited_by: NotRequired[str | None]

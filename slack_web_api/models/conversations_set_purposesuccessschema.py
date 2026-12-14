@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from typing_extensions import TypedDict
 
@@ -11,9 +11,9 @@ class ConversationsSetPurposesuccessschema(SdkBaseModel):
     """Schema for successful response from conversations.setPurpose method"""
 
     channel: Any
-    ok: bool
+    ok: Literal["True"] = "True"
 
 
 class ConversationsSetPurposesuccessschemaDict(TypedDict):
     channel: Any
-    ok: bool
+    ok: Literal["True"]

@@ -232,7 +232,7 @@ class _DeclaredJsonBody(Generic[T]):
     Built by ``json_body[T]``, the ``_DeclaredParam`` shape: the keyword-only ``media_type`` is
     checked at the call, and a ``Callable`` could spell neither it nor the check. It defaults to
     ``application/json``, so an endpoint writes it only where the operation's key differs -- the
-    rule ``param``'s ``serialization_format`` set."""
+    rule ``param``'s ``style`` follows."""
 
     adapter: TypeAdapter[T]
 
@@ -334,7 +334,7 @@ def multipart_body(*parts: Param[Any] | MultipartPart | MultipartFiles | None) -
             case None:
                 pass
             case Param():
-                resolved.extend(MultipartText(key, text.encode("utf-8")) for key, text in flatten([part]))
+                resolved.extend(MultipartText(field.key, field.text.encode("utf-8")) for field in flatten([part]))
             case MultipartFiles(files):
                 resolved.extend(files)
             case MultipartText() | MultipartFile():
@@ -578,7 +578,7 @@ class _TextBodyFactory(SubscriptOnly):
     keywords come from the operation's content key, split once at emission: the type and any other
     parameters in ``media_type``, the ``charset`` parameter on its own -- and each is written only
     where the spec differs from the default (``text/plain``, ``utf-8``), the rule ``param``'s
-    ``serialization_format`` set."""
+    ``style`` follows."""
 
     factory_name = "text_body"
     spelling = "text_body[T](value), e.g. text_body[Base64AsciiEncodedBytes](data)"

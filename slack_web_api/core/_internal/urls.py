@@ -14,7 +14,7 @@ from __future__ import annotations
 import re
 from collections.abc import Mapping, Sequence
 from typing import Any, Final
-from urllib.parse import quote, urlencode, urlsplit, urlunsplit
+from urllib.parse import quote, quote_plus, urlsplit, urlunsplit
 
 from ..params import Param, UrlTemplate
 from .flattening import flatten
@@ -23,18 +23,19 @@ from .wire import text_values
 _PLACEHOLDER: Final = re.compile(r"\{([^{}]+)\}")
 
 
-def expand_template(template: str, segments: Mapping[str, tuple[str, ...]]) -> str:
+def expand_template(template: str, segments: Mapping[str, tuple[str, ...]], *, encode: bool = True) -> str:
     """Substitute every ``{placeholder}`` in ``template`` from ``segments``.
 
     Each value is the sequence of *unencoded* members its placeholder expands from. Members are
     percent-encoded with no safe characters and joined with ``,``, so a collection fills one path
     segment rather than several -- OpenAPI's ``style: simple`` with ``explode: false``, the default
-    for a path parameter, and the same rule ``headers.py`` applies to a header array.
+    for a path parameter, and the same rule ``headers.py`` applies to a header array. A server
+    variable is substituted as written, with ``encode=False``.
 
     Encoding happens per member, *before* the join, which is what keeps the two commas apart: the
     separator is written here and stays literal (a sub-delimiter under RFC 3986), while a comma
-    carried by a value is encoded to ``%2C`` along with everything else non-unreserved. A value
-    still cannot inject a path separator, for the same reason.
+    carried by a value is encoded to ``%2C`` along with everything else non-unreserved. An encoded
+    value still cannot inject a path separator, for the same reason.
 
     Any ``{name}`` is a placeholder -- the braces delimit it, so the name is not restricted to word
     characters and a kebab-case or dotted path parameter resolves like any other. A name with no
@@ -47,9 +48,10 @@ def expand_template(template: str, segments: Mapping[str, tuple[str, ...]]) -> s
     Args:
         template: The URL or path holding the ``{placeholder}`` tokens.
         segments: Each placeholder name mapped to its unencoded members.
+        encode: Whether to percent-encode each member.
 
     Returns:
-        ``template`` with every placeholder substituted, each member percent-encoded.
+        ``template`` with every placeholder substituted.
 
     Raises:
         ValueError: If ``template`` is empty, or names a placeholder ``segments`` has no entry
@@ -61,7 +63,7 @@ def expand_template(template: str, segments: Mapping[str, tuple[str, ...]]) -> s
         key = match.group(1)
         if key not in segments:
             raise ValueError(f"Missing template parameter: {key}")
-        return ",".join(quote(segment, safe="") for segment in segments[key])
+        return ",".join(quote(segment, safe="") if encode else segment for segment in segments[key])
 
     return _PLACEHOLDER.sub(replace, template)
 
@@ -73,7 +75,7 @@ def render_segments(params: Sequence[Param[Any]] | None) -> dict[str, tuple[str,
     both name the type they were declared as, so there is one rule rather than two.
 
     Members, not finished text: :func:`expand_template` owns the ``,`` join and the
-    percent-encoding, so neither is written twice and no value can inject a path separator.
+    percent-encoding, so neither is written twice and no path parameter can inject a path separator.
 
     Args:
         params: The path parameters or server variables; ``None`` is treated as none at all.
@@ -99,7 +101,7 @@ def urlencode_params(params: Sequence[Param[Any]] | None) -> str:
     One encoder for both destinations that carry pairs -- a query string (:func:`build_url`, which
     adds the ``?``) and a form body (``form_body``) -- so one parameter renders to the same bytes
     wherever it goes. Pair order is the parameters' order, a repeated key once per value. Non-ASCII
-    text is UTF-8 encoded and then percent-encoded (``urlencode``'s default, and the WHATWG rule),
+    text is UTF-8 encoded and then percent-encoded (``quote_plus``'s default, and the WHATWG rule),
     so the result is ASCII.
 
     Args:
@@ -110,7 +112,17 @@ def urlencode_params(params: Sequence[Param[Any]] | None) -> str:
 
     Raises:
         ValueError: If a parameter's value does not match its declared type."""
-    return urlencode(flatten(params))
+
+    # For ["a,b", "c"] joined on a comma:
+    #   urlencode:  t=a%2Cb%2Cc   (the server cannot tell the two commas apart)
+    #   this loop:  t=a%2Cb,c     (members encoded first, then joined)
+    pairs: list[str] = []
+    for field in flatten(params):
+        # A comma delimiter stays literal; any other is percent-encoded.
+        delimiter = field.delimiter if field.delimiter == "," else quote(field.delimiter, safe="")
+        members = delimiter.join(quote_plus(member) for member in field.members)
+        pairs.append(f"{quote_plus(field.key)}={members}")
+    return "&".join(pairs)
 
 
 def resolve_params(
@@ -161,7 +173,7 @@ def build_url(
     Raises:
         ValueError: If a placeholder is unfilled or a parameter's value does not match its
             declared type."""
-    base = expand_template(url_template.base_url, render_segments(url_template.variables))
+    base = expand_template(url_template.base_url, render_segments(url_template.variables), encode=False)
     path = expand_template(url_template.path, render_segments(path_params))
 
     # Join on exactly one separator. Plain urljoin would be wrong here: it treats the base as a

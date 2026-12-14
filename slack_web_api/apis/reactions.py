@@ -73,7 +73,7 @@ class Reactions:
         full: bool | None = None,
         timestamp: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Gets reactions for an item.
 
         Args:
@@ -249,7 +249,7 @@ class AsyncReactions:
         full: bool | None = None,
         timestamp: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Gets reactions for an item.
 
         Args:
@@ -430,7 +430,7 @@ class ReactionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         full: bool | None = None,
         timestamp: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Gets reactions for an item.
 
         Args:
@@ -459,7 +459,7 @@ class ReactionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             ],
             headers=[param[ContentTypeOrStr]("Content-Type", content_type)],
             auth_scheme=self._auth.slack_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -616,7 +616,7 @@ class AsyncReactionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         full: bool | None = None,
         timestamp: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Gets reactions for an item.
 
         Args:
@@ -645,7 +645,7 @@ class AsyncReactionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             ],
             headers=[param[ContentTypeOrStr]("Content-Type", content_type)],
             auth_scheme=self._auth.slack_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

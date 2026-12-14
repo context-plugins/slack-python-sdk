@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Literal
+
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
@@ -8,8 +10,8 @@ from ..core import SdkBaseModel
 class UsersSetActiveschema(SdkBaseModel):
     """Schema for successful response from users.setActive method"""
 
-    ok: bool
+    ok: Literal["True"] = "True"
 
 
 class UsersSetActiveschemaDict(TypedDict):
-    ok: bool
+    ok: Literal["True"]

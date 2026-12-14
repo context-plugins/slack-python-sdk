@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from typing_extensions import NotRequired, TypedDict
 
@@ -12,14 +12,14 @@ class MigrationExchangesuccessschema(SdkBaseModel):
 
     enterprise_id: str
     invalid_user_ids: Optional[list[str]] = UNSET
-    ok: bool
+    ok: Literal["True"] = "True"
     team_id: str
-    user_id_map: Optional[Any] = UNSET
+    user_id_map: Optional[dict[str, Any]] = UNSET
 
 
 class MigrationExchangesuccessschemaDict(TypedDict):
     enterprise_id: str
     invalid_user_ids: NotRequired[list[str]]
-    ok: bool
+    ok: Literal["True"]
     team_id: str
-    user_id_map: NotRequired[Any]
+    user_id_map: NotRequired[dict[str, Any]]

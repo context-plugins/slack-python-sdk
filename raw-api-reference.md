@@ -11436,7 +11436,7 @@ match result:
 | <code>date_start</code> | <code>int \| None</code> | Call start time in UTC UNIX timestamp format<br>**Default**: <code>None</code> |
 | <code>title</code> | <code>str \| None</code> | The name of the Call.<br>**Default**: <code>None</code> |
 | <code>created_by</code> | <code>str \| None</code> | The valid Slack user ID of the user who created this Call. When this method is called with a user token, the `created_by` field is optional and defaults to the authed user of the token. Otherwise, the field is required.<br>**Default**: <code>None</code> |
-| <code>users</code> | <code>str \| None</code> | The list of users to register as participants in the Call. [Read more on how to specify users here](/apis/calls#users).<br>**Default**: <code>None</code> |
+| <code>users</code> | <code>str \| None</code> | The list of users to register as participants in the Call. [Read more on how to specify users here](https://api.slack.com/apis/calls#users).<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](slack_web_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -11520,7 +11520,7 @@ match result:
 | --- | --- | --- |
 | <code>token</code> | <code>str</code> | Authentication token. Requires scope: `calls:write` |
 | <code>content_type</code> | <code>[ContentTypeOrStr](slack_web_api/models/enums/content_type.py)</code> | Value sent with the request. |
-| <code>id_</code> | <code>str</code> | `id` returned when registering the call using the /methods/calls.add method. |
+| <code>id_</code> | <code>str</code> | `id` returned when registering the call using the https://api.slack.com/methods/calls.add method. |
 | <code>duration</code> | <code>int \| None</code> | Call duration in seconds<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](slack_web_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
@@ -11603,7 +11603,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>id_</code> | <code>str</code> | `id` of the Call returned by the /methods/calls.add method. |
+| <code>id_</code> | <code>str</code> | `id` of the Call returned by the https://api.slack.com/methods/calls.add method. |
 | <code>token</code> | <code>str</code> | Authentication token. Requires scope: `calls:read` |
 | <code>content_type</code> | <code>[ContentTypeOrStr](slack_web_api/models/enums/content_type.py)</code> | Value sent with the request. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](slack_web_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -11689,8 +11689,8 @@ match result:
 | --- | --- | --- |
 | <code>token</code> | <code>str</code> | Authentication token. Requires scope: `calls:write` |
 | <code>content_type</code> | <code>[ContentTypeOrStr](slack_web_api/models/enums/content_type.py)</code> | Value sent with the request. |
-| <code>id_</code> | <code>str</code> | `id` returned by the /methods/calls.add method. |
-| <code>users</code> | <code>str</code> | The list of users to add as participants in the Call. [Read more on how to specify users here](/apis/calls#users). |
+| <code>id_</code> | <code>str</code> | `id` returned by the https://api.slack.com/methods/calls.add method. |
+| <code>users</code> | <code>str</code> | The list of users to add as participants in the Call. [Read more on how to specify users here](https://api.slack.com/apis/calls#users). |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](slack_web_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -11774,8 +11774,8 @@ match result:
 | --- | --- | --- |
 | <code>token</code> | <code>str</code> | Authentication token. Requires scope: `calls:write` |
 | <code>content_type</code> | <code>[ContentTypeOrStr](slack_web_api/models/enums/content_type.py)</code> | Value sent with the request. |
-| <code>id_</code> | <code>str</code> | `id` returned by the /methods/calls.add method. |
-| <code>users</code> | <code>str</code> | The list of users to remove as participants in the Call. [Read more on how to specify users here](/apis/calls#users). |
+| <code>id_</code> | <code>str</code> | `id` returned by the https://api.slack.com/methods/calls.add method. |
+| <code>users</code> | <code>str</code> | The list of users to remove as participants in the Call. [Read more on how to specify users here](https://api.slack.com/apis/calls#users). |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](slack_web_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -11859,7 +11859,7 @@ match result:
 | --- | --- | --- |
 | <code>token</code> | <code>str</code> | Authentication token. Requires scope: `calls:write` |
 | <code>content_type</code> | <code>[ContentTypeOrStr](slack_web_api/models/enums/content_type.py)</code> | Value sent with the request. |
-| <code>id_</code> | <code>str</code> | `id` returned by the /methods/calls.add method. |
+| <code>id_</code> | <code>str</code> | `id` returned by the https://api.slack.com/methods/calls.add method. |
 | <code>title</code> | <code>str \| None</code> | The name of the Call.<br>**Default**: <code>None</code> |
 | <code>join_url</code> | <code>str \| None</code> | The URL required for a client to join the Call.<br>**Default**: <code>None</code> |
 | <code>desktop_app_join_url</code> | <code>str \| None</code> | When supplied, available Slack clients will attempt to directly launch the 3rd-party Call with this URL.<br>**Default**: <code>None</code> |
@@ -11950,8 +11950,8 @@ match result:
 | --- | --- | --- |
 | <code>token</code> | <code>str</code> | Authentication token. Requires scope: `calls:write` |
 | <code>content_type</code> | <code>[ContentTypeOrStr](slack_web_api/models/enums/content_type.py)</code> | Value sent with the request. |
-| <code>id_</code> | <code>str</code> | `id` returned by the /methods/calls.add method. |
-| <code>users</code> | <code>str</code> | The list of users to add as participants in the Call. [Read more on how to specify users here](/apis/calls#users). |
+| <code>id_</code> | <code>str</code> | `id` returned by the https://api.slack.com/methods/calls.add method. |
+| <code>users</code> | <code>str</code> | The list of users to add as participants in the Call. [Read more on how to specify users here](https://api.slack.com/apis/calls#users). |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](slack_web_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -12035,8 +12035,8 @@ match result:
 | --- | --- | --- |
 | <code>token</code> | <code>str</code> | Authentication token. Requires scope: `calls:write` |
 | <code>content_type</code> | <code>[ContentTypeOrStr](slack_web_api/models/enums/content_type.py)</code> | Value sent with the request. |
-| <code>id_</code> | <code>str</code> | `id` returned by the /methods/calls.add method. |
-| <code>users</code> | <code>str</code> | The list of users to remove as participants in the Call. [Read more on how to specify users here](/apis/calls#users). |
+| <code>id_</code> | <code>str</code> | `id` returned by the https://api.slack.com/methods/calls.add method. |
+| <code>users</code> | <code>str</code> | The list of users to remove as participants in the Call. [Read more on how to specify users here](https://api.slack.com/apis/calls#users). |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](slack_web_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -12122,7 +12122,7 @@ match result:
 | <code>token</code> | <code>str \| None</code> | Authentication token. Requires scope: `chat:write`<br>**Default**: <code>None</code> |
 | <code>ts</code> | <code>float \| None</code> | Timestamp of the message to be deleted.<br>**Default**: <code>None</code> |
 | <code>channel</code> | <code>str \| None</code> | Channel containing the message to be deleted.<br>**Default**: <code>None</code> |
-| <code>as_user</code> | <code>bool \| None</code> | Pass true to delete the message as the authed user with `chat:write:user` scope. [Bot users](/bot-users) in this context are considered authed users. If unused or false, the message will be deleted with `chat:write:bot` scope.<br>**Default**: <code>None</code> |
+| <code>as_user</code> | <code>bool \| None</code> | Pass true to delete the message as the authed user with `chat:write:user` scope. [Bot users](https://api.slack.com/bot-users) in this context are considered authed users. If unused or false, the message will be deleted with `chat:write:bot` scope.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](slack_web_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -12208,7 +12208,7 @@ match result:
 | <code>content_type</code> | <code>[ContentTypeOrStr](slack_web_api/models/enums/content_type.py)</code> | Value sent with the request. |
 | <code>channel</code> | <code>str</code> | The channel the scheduled_message is posting to |
 | <code>scheduled_message_id</code> | <code>str</code> | `scheduled_message_id` returned from call to chat.scheduleMessage |
-| <code>as_user</code> | <code>bool \| None</code> | Pass true to delete the message as the authed user with `chat:write:user` scope. [Bot users](/bot-users) in this context are considered authed users. If unused or false, the message will be deleted with `chat:write:bot` scope.<br>**Default**: <code>None</code> |
+| <code>as_user</code> | <code>bool \| None</code> | Pass true to delete the message as the authed user with `chat:write:user` scope. [Bot users](https://api.slack.com/bot-users) in this context are considered authed users. If unused or false, the message will be deleted with `chat:write:bot` scope.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](slack_web_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -12650,8 +12650,8 @@ match result:
 | <code>channel</code> | <code>str \| None</code> | Channel, private group, or DM channel to send message to. Can be an encoded ID, or a name. See [below](#channels) for more details.<br>**Default**: <code>None</code> |
 | <code>text</code> | <code>str \| None</code> | How this field works and whether it is required depends on other fields you use in your API call. [See below](#text_usage) for more detail.<br>**Default**: <code>None</code> |
 | <code>post_at</code> | <code>str \| None</code> | Unix EPOCH timestamp of time in future to send the message.<br>**Default**: <code>None</code> |
-| <code>parse</code> | <code>str \| None</code> | Change how messages are treated. Defaults to `none`. See [chat.postMessage](chat.postMessage#formatting).<br>**Default**: <code>None</code> |
-| <code>as_user</code> | <code>bool \| None</code> | Pass true to post the message as the authed user, instead of as a bot. Defaults to false. See [chat.postMessage](chat.postMessage#authorship).<br>**Default**: <code>None</code> |
+| <code>parse</code> | <code>str \| None</code> | Change how messages are treated. Defaults to `none`. See [chat.postMessage](https://api.slack.com/methods/chat.postMessage#formatting).<br>**Default**: <code>None</code> |
+| <code>as_user</code> | <code>bool \| None</code> | Pass true to post the message as the authed user, instead of as a bot. Defaults to false. See [chat.postMessage](https://api.slack.com/methods/chat.postMessage#authorship).<br>**Default**: <code>None</code> |
 | <code>link_names</code> | <code>bool \| None</code> | Find and link channel names and usernames.<br>**Default**: <code>None</code> |
 | <code>attachments</code> | <code>str \| None</code> | A JSON-based array of structured attachments, presented as a URL-encoded string.<br>**Default**: <code>None</code> |
 | <code>blocks</code> | <code>str \| None</code> | A JSON-based array of structured blocks, presented as a URL-encoded string.<br>**Default**: <code>None</code> |
@@ -12919,12 +12919,12 @@ match result:
 | <code>content_type</code> | <code>[ContentTypeOrStr](slack_web_api/models/enums/content_type.py)</code> | Value sent with the request. |
 | <code>channel</code> | <code>str</code> | Channel containing the message to be updated. |
 | <code>ts</code> | <code>str</code> | Timestamp of the message to be updated. |
-| <code>as_user</code> | <code>str \| None</code> | Pass true to update the message as the authed user. [Bot users](/bot-users) in this context are considered authed users.<br>**Default**: <code>None</code> |
+| <code>as_user</code> | <code>str \| None</code> | Pass true to update the message as the authed user. [Bot users](https://api.slack.com/bot-users) in this context are considered authed users.<br>**Default**: <code>None</code> |
 | <code>attachments</code> | <code>str \| None</code> | A JSON-based array of structured attachments, presented as a URL-encoded string. This field is required when not presenting `text`. If you don't include this field, the message's previous `attachments` will be retained. To remove previous `attachments`, include an empty array for this field.<br>**Default**: <code>None</code> |
-| <code>blocks</code> | <code>str \| None</code> | A JSON-based array of [structured blocks](/block-kit/building), presented as a URL-encoded string. If you don't include this field, the message's previous `blocks` will be retained. To remove previous `blocks`, include an empty array for this field.<br>**Default**: <code>None</code> |
+| <code>blocks</code> | <code>str \| None</code> | A JSON-based array of [structured blocks](https://api.slack.com/block-kit/building), presented as a URL-encoded string. If you don't include this field, the message's previous `blocks` will be retained. To remove previous `blocks`, include an empty array for this field.<br>**Default**: <code>None</code> |
 | <code>link_names</code> | <code>str \| None</code> | Find and link channel names and usernames. Defaults to `none`. If you do not specify a value for this field, the original value set for the message will be overwritten with the default, `none`.<br>**Default**: <code>None</code> |
 | <code>parse</code> | <code>str \| None</code> | Change how messages are treated. Defaults to `client`, unlike `chat.postMessage`. Accepts either `none` or `full`. If you do not specify a value for this field, the original value set for the message will be overwritten with the default, `client`.<br>**Default**: <code>None</code> |
-| <code>text</code> | <code>str \| None</code> | New text for the message, using the [default formatting rules](/reference/surfaces/formatting). It's not required when presenting `blocks` or `attachments`.<br>**Default**: <code>None</code> |
+| <code>text</code> | <code>str \| None</code> | New text for the message, using the [default formatting rules](https://api.slack.com/reference/surfaces/formatting). It's not required when presenting `blocks` or `attachments`.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](slack_web_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -13280,7 +13280,7 @@ match result:
 
 **Returns**: <code>[ApiResult](slack_web_api/core/results.py)&#91;[ConversationsCreatesuccessschema](slack_web_api/models/conversations_createsuccessschema.py), [RawError](slack_web_api/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ConversationsCreatesuccessschema](slack_web_api/models/conversations_createsuccessschema.py)</code> -- If successful, the command returns a rather stark [conversation object](/types/conversation)
+**On `Success`**: `payload` is <code>[ConversationsCreatesuccessschema](slack_web_api/models/conversations_createsuccessschema.py)</code> -- If successful, the command returns a rather stark [conversation object](https://api.slack.com/types/conversation)
 
 **On `Failure`**: `error` is <code>[RawError](slack_web_api/core/results.py)</code>
 
@@ -16190,7 +16190,7 @@ match result:
 | <code>token</code> | <code>str \| None</code> | Authentication token. Requires scope: `files:write:user`<br>**Default**: <code>None</code> |
 | <code>file</code> | <code>str \| None</code> | File contents via `multipart/form-data`. If omitting this parameter, you must submit `content`.<br>**Default**: <code>None</code> |
 | <code>content</code> | <code>str \| None</code> | File contents via a POST variable. If omitting this parameter, you must provide a `file`.<br>**Default**: <code>None</code> |
-| <code>filetype</code> | <code>str \| None</code> | A [file type](/types/file#file_types) identifier.<br>**Default**: <code>None</code> |
+| <code>filetype</code> | <code>str \| None</code> | A [file type](https://api.slack.com/types/file#file_types) identifier.<br>**Default**: <code>None</code> |
 | <code>filename</code> | <code>str \| None</code> | Filename of file.<br>**Default**: <code>None</code> |
 | <code>title</code> | <code>str \| None</code> | Title of file.<br>**Default**: <code>None</code> |
 | <code>initial_comment</code> | <code>str \| None</code> | The message text introducing the file in specified `channels`.<br>**Default**: <code>None</code> |
@@ -17615,7 +17615,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def reactions_get(token: str, content_type: ContentTypeOrStr, *, channel: str | None = None, file: str | None = None, file_comment: str | None = None, full: bool | None = None, timestamp: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def reactions_get(token: str, content_type: ContentTypeOrStr, *, channel: str | None = None, file: str | None = None, file_comment: str | None = None, full: bool | None = None, timestamp: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -17643,7 +17643,7 @@ result = client.reactions.with_raw_response.reactions_get(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -17656,7 +17656,7 @@ result = await async_client.reactions.with_raw_response.reactions_get(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -17688,9 +17688,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](slack_web_api/core/results.py)&#91;Any, [RawError](slack_web_api/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](slack_web_api/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](slack_web_api/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Typical success response
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Typical success response
 
 **On `Failure`**: `error` is <code>[RawError](slack_web_api/core/results.py)</code>
 
@@ -21278,7 +21278,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>trigger_id</code> | <code>str</code> | Exchange a trigger to post to the user. |
-| <code>view</code> | <code>str</code> | A [view payload](/reference/surfaces/views). This must be a JSON-encoded string. |
+| <code>view</code> | <code>str</code> | A [view payload](https://api.slack.com/reference/surfaces/views). This must be a JSON-encoded string. |
 | <code>token</code> | <code>str</code> | Authentication token. Requires scope: `none` |
 | <code>content_type</code> | <code>[ContentTypeOrStr](slack_web_api/models/enums/content_type.py)</code> | Value sent with the request. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](slack_web_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -21363,7 +21363,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>user_id</code> | <code>str</code> | `id` of the user you want publish a view to. |
-| <code>view</code> | <code>str</code> | A [view payload](/reference/surfaces/views). This must be a JSON-encoded string. |
+| <code>view</code> | <code>str</code> | A [view payload](https://api.slack.com/reference/surfaces/views). This must be a JSON-encoded string. |
 | <code>token</code> | <code>str</code> | Authentication token. Requires scope: `none` |
 | <code>content_type</code> | <code>[ContentTypeOrStr](slack_web_api/models/enums/content_type.py)</code> | Value sent with the request. |
 | <code>hash_</code> | <code>str \| None</code> | A string that represents view state to protect against possible race conditions.<br>**Default**: <code>None</code> |
@@ -21449,7 +21449,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>trigger_id</code> | <code>str</code> | Exchange a trigger to post to the user. |
-| <code>view</code> | <code>str</code> | A [view payload](/reference/surfaces/views). This must be a JSON-encoded string. |
+| <code>view</code> | <code>str</code> | A [view payload](https://api.slack.com/reference/surfaces/views). This must be a JSON-encoded string. |
 | <code>token</code> | <code>str</code> | Authentication token. Requires scope: `none` |
 | <code>content_type</code> | <code>[ContentTypeOrStr](slack_web_api/models/enums/content_type.py)</code> | Value sent with the request. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](slack_web_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -21537,7 +21537,7 @@ match result:
 | <code>content_type</code> | <code>[ContentTypeOrStr](slack_web_api/models/enums/content_type.py)</code> | Value sent with the request. |
 | <code>view_id</code> | <code>str \| None</code> | A unique identifier of the view to be updated. Either `view_id` or `external_id` is required.<br>**Default**: <code>None</code> |
 | <code>external_id</code> | <code>str \| None</code> | A unique identifier of the view set by the developer. Must be unique for all views on a team. Max length of 255 characters. Either `view_id` or `external_id` is required.<br>**Default**: <code>None</code> |
-| <code>view</code> | <code>str \| None</code> | A [view object](/reference/surfaces/views). This must be a JSON-encoded string.<br>**Default**: <code>None</code> |
+| <code>view</code> | <code>str \| None</code> | A [view object](https://api.slack.com/reference/surfaces/views). This must be a JSON-encoded string.<br>**Default**: <code>None</code> |
 | <code>hash_</code> | <code>str \| None</code> | A string that represents view state to protect against possible race conditions.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](slack_web_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
@@ -21627,7 +21627,7 @@ match result:
 | <code>workflow_step_execute_id</code> | <code>str</code> | Context identifier that maps to the correct workflow step execution. |
 | <code>token</code> | <code>str</code> | Authentication token. Requires scope: `workflow.steps:execute` |
 | <code>content_type</code> | <code>[ContentTypeOrStr](slack_web_api/models/enums/content_type.py)</code> | Value sent with the request. |
-| <code>outputs</code> | <code>str \| None</code> | Key-value object of outputs from your step. Keys of this object reflect the configured `key` properties of your /reference/workflows/workflow_step#output array from your `workflow_step` object.<br>**Default**: <code>None</code> |
+| <code>outputs</code> | <code>str \| None</code> | Key-value object of outputs from your step. Keys of this object reflect the configured `key` properties of your https://api.slack.com/reference/workflows/workflow_step#output array from your `workflow_step` object.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](slack_web_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -21797,7 +21797,7 @@ match result:
 | <code>workflow_step_edit_id</code> | <code>str</code> | A context identifier provided with `view_submission` payloads used to call back to `workflows.updateStep`. |
 | <code>token</code> | <code>str</code> | Authentication token. Requires scope: `workflow.steps:execute` |
 | <code>content_type</code> | <code>[ContentTypeOrStr](slack_web_api/models/enums/content_type.py)</code> | Value sent with the request. |
-| <code>inputs</code> | <code>str \| None</code> | A JSON key-value map of inputs required from a user during configuration. This is the data your app expects to receive when the workflow step starts. **Please note**: the embedded variable format is set and replaced by the workflow system. You cannot create custom variables that will be replaced at runtime. [Read more about variables in workflow steps here](/workflows/steps#variables).<br>**Default**: <code>None</code> |
+| <code>inputs</code> | <code>str \| None</code> | A JSON key-value map of inputs required from a user during configuration. This is the data your app expects to receive when the workflow step starts. **Please note**: the embedded variable format is set and replaced by the workflow system. You cannot create custom variables that will be replaced at runtime. [Read more about variables in workflow steps here](https://api.slack.com/workflows/steps#variables).<br>**Default**: <code>None</code> |
 | <code>outputs</code> | <code>str \| None</code> | An JSON array of output objects used during step execution. This is the data your app agrees to provide when your workflow step was executed.<br>**Default**: <code>None</code> |
 | <code>step_name</code> | <code>str \| None</code> | An optional field that can be used to override the step name that is shown in the Workflow Builder.<br>**Default**: <code>None</code> |
 | <code>step_image_url</code> | <code>str \| None</code> | An optional field that can be used to override app image that is shown in the Workflow Builder.<br>**Default**: <code>None</code> |

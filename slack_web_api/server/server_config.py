@@ -20,22 +20,22 @@ class DefaultConfigDict(TypedDict):
     base_url: NotRequired[str]
 
 
-class AuthServerConfig(BaseModel):
+class SecondaryConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
-    base_url: str = "https://slack.com/oauth/v2"
+    base_url: str = "https://slack.com/oauth"
 
     def resolve(self, path: str) -> UrlTemplate:
         return UrlTemplate(base_url=self.base_url, path=path)
 
 
-class AuthServerConfigDict(TypedDict):
+class SecondaryConfigDict(TypedDict):
     base_url: NotRequired[str]
 
 
 class ServerConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
     default: DefaultConfig = Field(default_factory=DefaultConfig)
-    auth_server: AuthServerConfig = Field(default_factory=AuthServerConfig)
+    secondary: SecondaryConfig = Field(default_factory=SecondaryConfig)
 
     @classmethod
     def coerce(cls, value: ServerConfigOrDict | None) -> ServerConfig:
@@ -46,7 +46,7 @@ class ServerConfig(BaseModel):
 
 class ServerConfigDict(TypedDict):
     default: NotRequired[DefaultConfigDict]
-    auth_server: NotRequired[AuthServerConfigDict]
+    secondary: NotRequired[SecondaryConfigDict]
 
 
 ServerConfigOrDict: TypeAlias = ServerConfig | ServerConfigDict

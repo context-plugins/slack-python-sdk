@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from typing_extensions import TypedDict
 
@@ -15,7 +15,7 @@ class ConversationsHistorysuccessschema(SdkBaseModel):
     channel_actions_ts: Any
     has_more: bool
     messages: list[Messageobject]
-    ok: bool
+    ok: Literal["True"] = "True"
     pin_count: int
 
 
@@ -24,5 +24,5 @@ class ConversationsHistorysuccessschemaDict(TypedDict):
     channel_actions_ts: Any
     has_more: bool
     messages: list[MessageobjectDict]
-    ok: bool
+    ok: Literal["True"]
     pin_count: int

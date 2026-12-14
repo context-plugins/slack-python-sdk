@@ -434,7 +434,9 @@ class AdminEmojiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             http_method="GET",
             url_template=self._server.default("/admin.emoji.list"),
             query_params=[
-                param[str]("token", token), param[str | None]("cursor", cursor), param[int | None]("limit", limit)
+                param[str]("token", token),
+                param[str | None]("cursor", cursor),
+                param[int | None]("limit", limit),
             ],
             headers=[param[ContentTypeOrStr]("Content-Type", content_type)],
             auth_scheme=self._auth.slack_auth,
@@ -601,7 +603,9 @@ class AsyncAdminEmojiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             http_method="GET",
             url_template=self._server.default("/admin.emoji.list"),
             query_params=[
-                param[str]("token", token), param[str | None]("cursor", cursor), param[int | None]("limit", limit)
+                param[str]("token", token),
+                param[str | None]("cursor", cursor),
+                param[int | None]("limit", limit),
             ],
             headers=[param[ContentTypeOrStr]("Content-Type", content_type)],
             auth_scheme=self._auth.slack_auth,

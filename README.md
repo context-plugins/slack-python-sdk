@@ -9,8 +9,6 @@ The Slack Web API SDK for Python provides access to the [Slack Web API REST APIs
 > **[SDK map](sdk-map.md)** -- a lookup index of the SDK's entire Python surface. Consult it before
 > scanning the source tree; details under [SDK map](#sdk-map).
 
-One way to interact with the Slack platform is its HTTP RPC-based Web API, a collection of methods requiring OAuth 2.0-based user, bot, or workspace tokens blessed with related OAuth scopes.
-
 ---
 
 ## Installation
@@ -110,6 +108,14 @@ Two generated references cover the SDK; each answers a different question:
 | **[Raw API Reference](raw-api-reference.md)** | The same for the **raw** variant: `client.<group>.with_raw_response.<operation>(...)` returns `ApiResult[T, E]` and never raises for an API error. |
 
 Both API references carry every one of the 253 operations, with a sync and an async sample and a parameter table each.
+
+## Authentication
+
+Pass one keyword argument per security scheme the API declares, as the [Quick Start](#quick-start) samples do.
+
+- **A missing credential.** A client builds with any subset of the credentials. Calling an operation whose credential is unset raises `AuthSchemeError` before anything is sent, naming the keyword to pass.
+- **OAuth 2.0.** The SDK requests a token on first use and caches it until it expires; a `401` to a token the SDK issued gets a new token and one re-send. The authorization-code grant renews its token with the refresh token the server issues, without the browser prompt; where the server issues none, or refuses the refresh, the prompt runs again.
+- **Your own token source.** Pass an object with `fetch(credentials, scopes)` returning an `OAuthToken` (from `slack_web_api.core`) as the scheme's `*_token_source` argument, beside its credentials; the SDK still caches the token. On the async client `fetch` is an `async def`. A password or authorization-code source also has `refresh(credentials, refresh_token)` and returns `OAuthTokenRefreshable`.
 
 ## SDK map
 

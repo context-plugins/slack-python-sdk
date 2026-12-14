@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from typing_extensions import NotRequired, TypedDict
 
@@ -16,7 +16,7 @@ class FilesInfoschema(SdkBaseModel):
     content_html: OptionalNullable[str] = UNSET
     editor: Optional[str] = UNSET
     file: Fileobject
-    ok: bool
+    ok: Literal["True"] = "True"
     paging: Optional[Pagingobject] = UNSET
     response_metadata: Optional[Any] = UNSET
 
@@ -26,6 +26,6 @@ class FilesInfoschemaDict(TypedDict):
     content_html: NotRequired[str | None]
     editor: NotRequired[str]
     file: FileobjectDict
-    ok: bool
+    ok: Literal["True"]
     paging: NotRequired[PagingobjectDict]
     response_metadata: NotRequired[Any]

@@ -21,17 +21,23 @@ from .auth import (
     AsyncAllSchemes,
     AsyncAnySchemes,
     AsyncAuthScheme,
+    AsyncOptionalScheme,
     AsyncRefreshableTokenSource,
+    AsyncScopedAuthScheme,
     AsyncTokenSource,
     AuthParams,
     AuthScheme,
     OAuthToken,
     OAuthTokenRefreshable,
+    OptionalScheme,
     RefreshableTokenSource,
     RevocableAuthScheme,
+    ScopedAuthScheme,
     TokenSource,
+    UnconfiguredAuthScheme,
     client_secret_basic,
     client_secret_post,
+    for_scopes,
     invalidate,
     is_configured,
     no_auth,
@@ -41,11 +47,16 @@ from .auth.schemes import (
     ApiKeyCookieScheme,
     ApiKeyHeaderScheme,
     ApiKeyQueryScheme,
+    AsyncApiKeyCookieScheme,
+    AsyncApiKeyHeaderScheme,
+    AsyncApiKeyQueryScheme,
     AsyncAuthorizationCodeCredentials,
     AsyncAuthorizationCodeCredentialsDict,
     AsyncAuthorizationCodeCredentialsOrDict,
     AsyncAuthorizationCodePrompt,
     AsyncAuthorizationCodeTokenSource,
+    AsyncBasicAuthScheme,
+    AsyncBearerAuthScheme,
     AsyncClientCredentialsTokenSource,
     AsyncOAuth2RefreshableScheme,
     AsyncOAuth2Scheme,
@@ -125,6 +136,7 @@ from .decoding import (
     ResponseDecoder,
     async_empty_response,
     async_file_decoder,
+    async_item_event_decoder,
     async_json_decoder,
     async_json_event_decoder,
     async_text_decoder,
@@ -133,6 +145,7 @@ from .decoding import (
     decode_text,
     empty_response,
     file_decoder,
+    item_event_decoder,
     json_decoder,
     json_event_decoder,
     raw_error_response,
@@ -169,7 +182,7 @@ from .hooks import (
 )
 from .httpx2_transport import AsyncHttpx2Client, Httpx2Client
 from .logging import LoggingOptions, LoggingOptionsDict, LoggingOptionsOrDict
-from .models import SdkBaseModel
+from .models import SdkBaseModel, SdkTypedExtrasModel, Unknown
 from .optionality import UNSET, Optional, OptionalNullable, UnsetType
 from .pagination import (
     async_paginate,
@@ -181,7 +194,7 @@ from .pagination import (
     paginate,
 )
 from .paginator import AsyncPaginator, Paginator
-from .params import SerializationFormat, UrlTemplate, param
+from .params import UrlTemplate, param
 from .raw_client import (
     AsyncRawClient,
     RawClient,
@@ -206,6 +219,20 @@ from .transport import (
     HttpMethod,
     HttpRequest,
     HttpResponse,
+)
+from .webhooks import (
+    HeaderSegment,
+    KeyValueSignatureHeader,
+    LiteralSegment,
+    RawBodySegment,
+    RawSignatureHeader,
+    SignatureVerifier,
+    WebhookOptions,
+    WebhookOptionsDict,
+    WebhookOptionsOrDict,
+    WebhookRequest,
+    event_type_from_body,
+    event_type_from_header,
 )
 
 __all__ = [
@@ -233,7 +260,6 @@ __all__ = [
     "AsyncHttpx2Client",
     # Request parameters and bodies
     "param",
-    "SerializationFormat",
     "UrlTemplate",
     "RequestBody",
     "JsonBody",
@@ -291,22 +317,33 @@ __all__ = [
     "AuthScheme",
     "AsyncAuthScheme",
     "no_auth",
+    "UnconfiguredAuthScheme",
     "is_configured",
     "resolve_auth",
     "BasicAuthCredentials",
     "BasicAuthCredentialsDict",
     "BasicAuthCredentialsOrDict",
     "BasicAuthScheme",
+    "AsyncBasicAuthScheme",
     "BearerAuthScheme",
+    "AsyncBearerAuthScheme",
     "ApiKeyHeaderScheme",
     "ApiKeyQueryScheme",
     "ApiKeyCookieScheme",
+    "AsyncApiKeyHeaderScheme",
+    "AsyncApiKeyQueryScheme",
+    "AsyncApiKeyCookieScheme",
     "AnySchemes",
     "AsyncAnySchemes",
     "AllSchemes",
     "AsyncAllSchemes",
+    "OptionalScheme",
+    "AsyncOptionalScheme",
     "RevocableAuthScheme",
+    "ScopedAuthScheme",
+    "AsyncScopedAuthScheme",
     "invalidate",
+    "for_scopes",
     # Managed OAuth 2.0
     "OAuth2Scheme",
     "AsyncOAuth2Scheme",
@@ -363,8 +400,11 @@ __all__ = [
     "text_event_decoder",
     "async_json_event_decoder",
     "async_text_event_decoder",
+    "item_event_decoder",
+    "async_item_event_decoder",
     # Model base and optionality
     "SdkBaseModel",
+    "SdkTypedExtrasModel",
     "UNSET",
     "UnsetType",
     "Optional",
@@ -424,4 +464,18 @@ __all__ = [
     "link_state",
     "read_header",
     "find_link_target",
+    # Webhooks
+    "WebhookRequest",
+    "event_type_from_body",
+    "event_type_from_header",
+    "WebhookOptions",
+    "WebhookOptionsDict",
+    "WebhookOptionsOrDict",
+    "SignatureVerifier",
+    "RawSignatureHeader",
+    "KeyValueSignatureHeader",
+    "LiteralSegment",
+    "RawBodySegment",
+    "HeaderSegment",
+    "Unknown",
 ]

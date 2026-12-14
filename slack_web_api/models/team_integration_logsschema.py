@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Literal
+
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
@@ -11,11 +13,11 @@ class TeamIntegrationLogsschema(SdkBaseModel):
     """Schema for successful response from team.integrationLogs method"""
 
     logs: list[Log]
-    ok: bool
+    ok: Literal["True"] = "True"
     paging: Pagingobject
 
 
 class TeamIntegrationLogsschemaDict(TypedDict):
     logs: list[LogDict]
-    ok: bool
+    ok: Literal["True"]
     paging: PagingobjectDict

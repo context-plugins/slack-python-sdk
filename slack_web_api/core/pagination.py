@@ -39,7 +39,7 @@ from __future__ import annotations
 from collections.abc import AsyncIterator, Awaitable, Callable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, replace
 from typing import Any, Final, Generic, TypeAlias, TypeVar, overload
-from urllib.parse import parse_qsl, urljoin, urlsplit
+from urllib.parse import unquote_plus, urljoin, urlsplit
 
 from typing_extensions import TypeForm
 
@@ -47,7 +47,7 @@ from ._internal.subscripts import SubscriptOnly
 from ._internal.urls import build_url
 from .optionality import OptionalNullable, UnsetType, items_or_empty
 from .paginator import AsyncPaginator, Paginator
-from .params import Param, SerializationFormat, UrlTemplate, param
+from .params import Param, UrlTemplate, param
 from .results import ApiResult, Success
 
 PayloadT = TypeVar("PayloadT")
@@ -94,9 +94,9 @@ class PageState(Generic[PayloadT]):
     """Moves by a 1-based page number.
 
     The next page is the current page (``None`` counts as ``1``) plus one. The walk stops, in this order: when
-    the current page has reached ``total_pages``; when ``has_more`` returns ``False``; when the page was empty;
-    or when there is no total and the page has fewer items than ``limit``. If ``has_more`` returns ``True``,
-    the walk continues and the last two rules are skipped. The page's size is ``item_count``, which the loop
+    the current page has reached ``total_pages``; or when ``has_more`` returns ``False``. If ``has_more``
+    returns ``True``, or the response states ``total_pages``, the walk continues. With neither, it stops when
+    the page was empty or has fewer items than ``limit``. The page's size is ``item_count``, which the loop
     reads through ``items_selector``."""
 
     page: int | None
@@ -113,9 +113,11 @@ class PageState(Generic[PayloadT]):
         has_more = self.has_more(payload, headers) if self.has_more is not None else None
         if isinstance(has_more, bool):
             return replace(self, page=current_page + 1) if has_more else None
+        if isinstance(total_pages, int):
+            return replace(self, page=current_page + 1)
         if item_count == 0:
             return None
-        if not isinstance(total_pages, int) and self.limit is not None and item_count < self.limit:
+        if self.limit is not None and item_count < self.limit:
             return None
         return replace(self, page=current_page + 1)
 
@@ -214,8 +216,9 @@ def _resolve_next_link(current_url: str, next_link: str) -> tuple[UrlTemplate, t
     """Resolve ``next_link`` against ``current_url`` and split it into a URL template and query parameters.
 
     Scheme, host and port are compared as written; default ports are not filled in. Each query key becomes one
-    ``Param[list[str]]`` rendered ``PLAIN``, so a repeated key keeps one pair per value, in the link's order.
-    Blank values are kept. A link with no path gets ``/``.
+    ``Param[list[str]]``: a repeated key keeps one pair per value, in the link's order, and a single value holding
+    a literal comma stays joined on it, its members decoded one by one. Blank values are kept. A link with no path
+    gets ``/``.
 
     Raises:
         ValueError: If the resolved link's scheme, host or port differs from ``current_url``'s."""
@@ -226,13 +229,28 @@ def _resolve_next_link(current_url: str, next_link: str) -> tuple[UrlTemplate, t
             f"Cross-origin pagination link '{resolved.scheme}://{resolved.netloc}' does not match the origin of the "
             f"URL just fetched, '{current.scheme}://{current.netloc}'."
         )
+    # Read undecoded: a literal comma is the server's delimiter, "%2C" is a member's own.
     grouped: dict[str, list[str]] = {}
-    for key, value in parse_qsl(resolved.query, keep_blank_values=True):
-        grouped.setdefault(key, []).append(value)
-    link_params = tuple(
-        param[list[str]](key, values, serialization_format=SerializationFormat.PLAIN) for key, values in grouped.items()
-    )
+    for pair in filter(None, resolved.query.split("&")):
+        key, _, value = pair.partition("=")
+        grouped.setdefault(unquote_plus(key), []).append(value)
+    link_params = tuple(_split_undecoded_value(key, values) for key, values in grouped.items())
     return UrlTemplate(base_url=f"{resolved.scheme}://{resolved.netloc}", path=resolved.path or "/"), link_params
+
+
+def _split_undecoded_value(key: str, values: list[str]) -> Param[list[str]]:
+    """One link key as a parameter, from its undecoded values.
+
+    A single value holding a literal comma is split on it and stays joined, each member decoded on its
+    own; anything else repeats the key, one decoded value per pair."""
+
+    # For the link "tags=a%2Cb,c", where the page before sent ["a,b", "c"] joined on a comma:
+    #   before:  tags=a%2Cb%2Cc   (decoded whole, then encoded as one member "a,b,c")
+    #   after:   tags=a%2Cb,c     (split on the literal comma, each member decoded and encoded alone)
+    if len(values) == 1 and "," in values[0]:
+        members = [unquote_plus(member) for member in values[0].split(",")]
+        return param[list[str]](key, members, style="csv")
+    return param[list[str]](key, [unquote_plus(value) for value in values])
 
 
 class _OffsetStateFactory(SubscriptOnly):

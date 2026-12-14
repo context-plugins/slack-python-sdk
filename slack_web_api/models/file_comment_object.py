@@ -15,7 +15,7 @@ class FileCommentObject(SdkBaseModel):
     is_intro: bool
     is_starred: Optional[bool] = UNSET
     num_stars: Optional[int] = UNSET
-    pinned_info: Optional[Any] = UNSET
+    pinned_info: Optional[dict[str, Any]] = UNSET
     pinned_to: Optional[list[str]] = UNSET
     reactions: Optional[list[Reactionobject]] = UNSET
     timestamp: int
@@ -29,7 +29,7 @@ class FileCommentObjectDict(TypedDict):
     is_intro: bool
     is_starred: NotRequired[bool]
     num_stars: NotRequired[int]
-    pinned_info: NotRequired[Any]
+    pinned_info: NotRequired[dict[str, Any]]
     pinned_to: NotRequired[list[str]]
     reactions: NotRequired[list[ReactionobjectDict]]
     timestamp: int

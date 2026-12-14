@@ -130,7 +130,9 @@ class AppsPermissionsResourcesWithRawResponse(SecuredRawResponse[RawClient, Serv
             http_method="GET",
             url_template=self._server.default("/apps.permissions.resources.list"),
             query_params=[
-                param[str]("token", token), param[str | None]("cursor", cursor), param[int | None]("limit", limit)
+                param[str]("token", token),
+                param[str | None]("cursor", cursor),
+                param[int | None]("limit", limit),
             ],
             headers=[param[ContentTypeOrStr]("Content-Type", content_type)],
             auth_scheme=self._auth.slack_auth,
@@ -168,7 +170,9 @@ class AsyncAppsPermissionsResourcesWithRawResponse(SecuredRawResponse[AsyncRawCl
             http_method="GET",
             url_template=self._server.default("/apps.permissions.resources.list"),
             query_params=[
-                param[str]("token", token), param[str | None]("cursor", cursor), param[int | None]("limit", limit)
+                param[str]("token", token),
+                param[str | None]("cursor", cursor),
+                param[int | None]("limit", limit),
             ],
             headers=[param[ContentTypeOrStr]("Content-Type", content_type)],
             auth_scheme=self._auth.slack_auth,

@@ -108,13 +108,13 @@ The types those columns name — where each imports from and, for a credentials 
 | `HttpClient` | `slack_web_api.core` | protocol — `send(request: HttpRequest) -> HttpResponse` · `close()`; `send` returns once the head has arrived and never reads the body, and raises `SdkConnectionError` (from `core`; `SdkTimeoutError` for a timeout) when no response arrives, as the response's reads do for a body they cannot deliver, naming the call as `request.method` and `safe_url(request.url)` — anything else it raises is never retried |
 | `AuthorizationCodeCredentialsOrDict` | `slack_web_api.core` | `AuthorizationCodeCredentials` or a dict: `client_id: str` · `client_secret: str \| None` · `redirect_uri: str` · `scopes: list[Scope] \| None` · `state: str \| None` · `pkce: PkceMethod \| None = "S256"` · `prompt_for_authorization_code: AuthorizationCodePrompt` |
 | `SlackAuthScope` | `slack_web_api.auth` | `Enum` of the declared scopes |
-| `RefreshableTokenSource` | `slack_web_api.core` | protocol — `fetch(credentials) -> OAuthTokenRefreshable` · `refresh(credentials, refresh_token) -> OAuthTokenRefreshable \| None` |
+| `RefreshableTokenSource` | `slack_web_api.core` | protocol — `fetch(credentials, scopes) -> OAuthTokenRefreshable` · `refresh(credentials, refresh_token) -> OAuthTokenRefreshable \| None` |
 | `AuthorizationCodeCredentials` | `slack_web_api.core` | `client_id: str` · `client_secret: str \| None` · `redirect_uri: str` · `scopes: list[Scope] \| None` · `state: str \| None` · `pkce: PkceMethod \| None = "S256"` · `prompt_for_authorization_code: AuthorizationCodePrompt` |
 | `AsyncSdkHook` | `slack_web_api.core` | protocol — the same two methods as `async def`, taking `AsyncHookContext` and `AsyncHttpResponse`; `async def` functions go in an `AsyncSdkHooksDict` |
 | `AsyncSdkHooksDict` | `slack_web_api.core` | dict — the same two keys, each function `async def`, taking `AsyncHookContext` and, for a response, `AsyncHttpResponse` |
 | `AsyncHttpClient` | `slack_web_api.core` | protocol — `async send(request: HttpRequest) -> AsyncHttpResponse` · `async aclose()`; the same obligation, awaited |
 | `AsyncAuthorizationCodeCredentialsOrDict` | `slack_web_api.core` | `AsyncAuthorizationCodeCredentials` or a dict: `client_id: str` · `client_secret: str \| None` · `redirect_uri: str` · `scopes: list[Scope] \| None` · `state: str \| None` · `pkce: PkceMethod \| None = "S256"` · `prompt_for_authorization_code: AsyncAuthorizationCodePrompt` |
-| `AsyncRefreshableTokenSource` | `slack_web_api.core` | protocol — `async fetch(credentials) -> OAuthTokenRefreshable` · `async refresh(credentials, refresh_token) -> OAuthTokenRefreshable \| None` |
+| `AsyncRefreshableTokenSource` | `slack_web_api.core` | protocol — `async fetch(credentials, scopes) -> OAuthTokenRefreshable` · `async refresh(credentials, refresh_token) -> OAuthTokenRefreshable \| None` |
 | `AsyncAuthorizationCodeCredentials` | `slack_web_api.core` | `client_id: str` · `client_secret: str \| None` · `redirect_uri: str` · `scopes: list[Scope] \| None` · `state: str \| None` · `pkce: PkceMethod \| None = "S256"` · `prompt_for_authorization_code: AsyncAuthorizationCodePrompt` |
 
 ### Retries — on by default
@@ -335,14 +335,14 @@ Import paths by content type (`from <package> import <Name>`):
 
 ## Servers & auth
 
-**OAuth2 (authorization code).** Pass `slack_auth` your client id, redirect URI and authorization code; authorization is at `/authorize` and tokens come from `/oauth.v2.access`, both on the `default` server. Scopes are the `SlackAuthScope` alias.
+**OAuth2 (authorization code).** Pass `slack_auth` your client id, redirect URI and authorization code; authorization is at `/authorize` and tokens come from `/oauth.access`, both on the `default` server. Scopes are the `SlackAuthScope` alias. With no `scopes` set it asks for every declared one: `admin`, `admin.apps:read`, `admin.apps:write`, `admin.conversations:read`, `admin.conversations:write`, `admin.invites:read`, `admin.invites:write`, `admin.teams:read`, `admin.teams:write`, `admin.usergroups:read`, `admin.usergroups:write`, `admin.users:read`, `admin.users:write`, `authorizations:read`, `bot`, `calls:read`, `calls:write`, `channels:history`, `channels:manage`, `channels:read`, `channels:write`, `chat:write`, `chat:write:bot`, `chat:write:user`, `conversations:history`, `conversations:read`, `conversations:write`, `dnd:read`, `dnd:write`, `emoji:read`, `files:read`, `files:write:user`, `groups:history`, `groups:read`, `groups:write`, `identity.basic`, `im:history`, `im:read`, `im:write`, `links:write`, `mpim:history`, `mpim:read`, `mpim:write`, `none`, `pins:read`, `pins:write`, `reactions:read`, `reactions:write`, `reminders:read`, `reminders:write`, `remote_files:read`, `remote_files:share`, `remote_files:write`, `rtm:stream`, `search:read`, `stars:read`, `stars:write`, `team:read`, `tokens.basic`, `usergroups:read`, `usergroups:write`, `users.profile:read`, `users.profile:write`, `users:read`, `users:read.email`, `users:write`, `workflow.steps:execute`. It reads no environment variable: its prompt is a function.
 
 Operation blocks name their scheme in an **Auth** bullet; an operation whose spec declares no scheme carries no such bullet.
 
 - `AND` — every scheme listed must be configured for the call to succeed.
 - `OR` — any one of the schemes listed can be used; the first one you configured is the one sent, in the order listed.
 
-A scheme you did not configure is skipped silently rather than raising, and the request is sent anyway — so an authentication failure can mean no credential was sent rather than a bad one.
+A credential an operation requires but you did not configure fails that call with `AuthSchemeError` before anything is sent, naming the missing keyword; it is never sent anonymously. A `401` to a token the SDK issued drops that token and re-sends the call once with a fresh one; a `401` to a Basic, bearer or API-key credential is returned as it is.
 
 **One environment.** The spec declares a single environment, so no `environment` keyword exists and there is nothing to select.
 
@@ -351,7 +351,7 @@ A scheme you did not configure is skipped silently rather than raising, and the 
 | Server | Base URL | Override point |
 | --- | --- | --- |
 | `default` | `https://slack.com/api` | `{"default": {"base_url": …}}` |
-| `auth_server` | `https://slack.com/oauth/v2` | `{"auth_server": {"base_url": …}}` |
+| `secondary` | `https://slack.com/oauth` | `{"secondary": {"base_url": …}}` |
 
 Override any of these by passing `server_config=` a dict nested exactly as the columns above read — `{"default": {"base_url": …}}` — with each row's variables sitting beside its `base_url`.
 

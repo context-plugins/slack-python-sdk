@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Literal
+
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
@@ -11,7 +13,7 @@ class ChatScheduleMessagesuccessschema(SdkBaseModel):
 
     channel: str
     message: Message
-    ok: bool
+    ok: Literal["True"] = "True"
     post_at: int
     scheduled_message_id: str
 
@@ -19,6 +21,6 @@ class ChatScheduleMessagesuccessschema(SdkBaseModel):
 class ChatScheduleMessagesuccessschemaDict(TypedDict):
     channel: str
     message: MessageDict
-    ok: bool
+    ok: Literal["True"]
     post_at: int
     scheduled_message_id: str

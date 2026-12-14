@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from typing_extensions import NotRequired, TypedDict
 
@@ -12,13 +12,13 @@ class ConversationsJoinsuccessschema(SdkBaseModel):
     """Schema for successful response from conversations.join method"""
 
     channel: Any
-    ok: bool
+    ok: Literal["True"] = "True"
     response_metadata: Optional[Responsemetadata3] = UNSET
     warning: Optional[str] = UNSET
 
 
 class ConversationsJoinsuccessschemaDict(TypedDict):
     channel: Any
-    ok: bool
+    ok: Literal["True"]
     response_metadata: NotRequired[Responsemetadata3Dict]
     warning: NotRequired[str]

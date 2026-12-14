@@ -747,7 +747,9 @@ class AdminUsersWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             http_method="GET",
             url_template=self._server.default("/admin.users.list"),
             query_params=[
-                param[str]("team_id", team_id), param[str | None]("cursor", cursor), param[int | None]("limit", limit)
+                param[str]("team_id", team_id),
+                param[str | None]("cursor", cursor),
+                param[int | None]("limit", limit),
             ],
             headers=[param[str]("token", token), param[ContentTypeOrStr]("Content-Type", content_type)],
             auth_scheme=self._auth.slack_auth,
@@ -1081,7 +1083,9 @@ class AsyncAdminUsersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             http_method="GET",
             url_template=self._server.default("/admin.users.list"),
             query_params=[
-                param[str]("team_id", team_id), param[str | None]("cursor", cursor), param[int | None]("limit", limit)
+                param[str]("team_id", team_id),
+                param[str | None]("cursor", cursor),
+                param[int | None]("limit", limit),
             ],
             headers=[param[str]("token", token), param[ContentTypeOrStr]("Content-Type", content_type)],
             auth_scheme=self._auth.slack_auth,

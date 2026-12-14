@@ -154,7 +154,7 @@ def redact_form(form: bytes, *, mask_keys: AbstractSet[str], placeholder: str) -
 
     The form-body rule: the walk :func:`redact_query` makes, over the bytes the body carries and with the
     opposite list -- every value is shown unless its key is named. A key is matched by its :func:`base_name`,
-    once unquoted, as there, so the ``password[0]`` this runtime's INDEXED format writes answers to
+    once unquoted, as there, so the ``password[0]`` this runtime's ``indexed`` style writes answers to
     ``password``, and a key nested in a map answers to its outer name. Keys are never rewritten; a pair
     without ``=`` and an empty pair are left as they are. Only a key is decoded, to read its name; the body
     itself is never decoded here.

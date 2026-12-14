@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Literal
+
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
@@ -10,7 +12,7 @@ class AuthTestsuccessschema(SdkBaseModel):
 
     bot_id: Optional[str] = UNSET
     is_enterprise_install: Optional[bool] = UNSET
-    ok: bool
+    ok: Literal["True"] = "True"
     team: str
     team_id: str
     url: str
@@ -21,7 +23,7 @@ class AuthTestsuccessschema(SdkBaseModel):
 class AuthTestsuccessschemaDict(TypedDict):
     bot_id: NotRequired[str]
     is_enterprise_install: NotRequired[bool]
-    ok: bool
+    ok: Literal["True"]
     team: str
     team_id: str
     url: str

@@ -40,7 +40,8 @@ class Workflows:
             token: Authentication token. Requires scope: ``workflow.steps:execute``
             content_type: Value sent with the request.
             outputs: Key-value object of outputs from your step. Keys of this object reflect the configured ``key``
-                properties of your /reference/workflows/workflow_step#output array from your ``workflow_step`` object.
+                properties of your https://api.slack.com/reference/workflows/workflow_step#output array from your
+                ``workflow_step`` object.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -107,7 +108,8 @@ class Workflows:
             inputs: A JSON key-value map of inputs required from a user during configuration. This is the data your app
                 expects to receive when the workflow step starts. **Please note**: the embedded variable format is set
                 and replaced by the workflow system. You cannot create custom variables that will be replaced at
-                runtime. `Read more about variables in workflow steps here </workflows/steps#variables>`__.
+                runtime. `Read more about variables in workflow steps here
+                <https://api.slack.com/workflows/steps#variables>`__.
             outputs: An JSON array of output objects used during step execution. This is the data your app agrees to
                 provide when your workflow step was executed.
             step_name: An optional field that can be used to override the step name that is shown in the Workflow
@@ -160,7 +162,8 @@ class AsyncWorkflows:
             token: Authentication token. Requires scope: ``workflow.steps:execute``
             content_type: Value sent with the request.
             outputs: Key-value object of outputs from your step. Keys of this object reflect the configured ``key``
-                properties of your /reference/workflows/workflow_step#output array from your ``workflow_step`` object.
+                properties of your https://api.slack.com/reference/workflows/workflow_step#output array from your
+                ``workflow_step`` object.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -227,7 +230,8 @@ class AsyncWorkflows:
             inputs: A JSON key-value map of inputs required from a user during configuration. This is the data your app
                 expects to receive when the workflow step starts. **Please note**: the embedded variable format is set
                 and replaced by the workflow system. You cannot create custom variables that will be replaced at
-                runtime. `Read more about variables in workflow steps here </workflows/steps#variables>`__.
+                runtime. `Read more about variables in workflow steps here
+                <https://api.slack.com/workflows/steps#variables>`__.
             outputs: An JSON array of output objects used during step execution. This is the data your app agrees to
                 provide when your workflow step was executed.
             step_name: An optional field that can be used to override the step name that is shown in the Workflow
@@ -277,7 +281,8 @@ class WorkflowsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             token: Authentication token. Requires scope: ``workflow.steps:execute``
             content_type: Value sent with the request.
             outputs: Key-value object of outputs from your step. Keys of this object reflect the configured ``key``
-                properties of your /reference/workflows/workflow_step#output array from your ``workflow_step`` object.
+                properties of your https://api.slack.com/reference/workflows/workflow_step#output array from your
+                ``workflow_step`` object.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -287,7 +292,8 @@ class WorkflowsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             http_method="GET",
             url_template=self._server.default("/workflows.stepCompleted"),
             query_params=[
-                param[str]("workflow_step_execute_id", workflow_step_execute_id), param[str | None]("outputs", outputs)
+                param[str]("workflow_step_execute_id", workflow_step_execute_id),
+                param[str | None]("outputs", outputs),
             ],
             headers=[param[str]("token", token), param[ContentTypeOrStr]("Content-Type", content_type)],
             auth_scheme=self._auth.slack_auth,
@@ -350,7 +356,8 @@ class WorkflowsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             inputs: A JSON key-value map of inputs required from a user during configuration. This is the data your app
                 expects to receive when the workflow step starts. **Please note**: the embedded variable format is set
                 and replaced by the workflow system. You cannot create custom variables that will be replaced at
-                runtime. `Read more about variables in workflow steps here </workflows/steps#variables>`__.
+                runtime. `Read more about variables in workflow steps here
+                <https://api.slack.com/workflows/steps#variables>`__.
             outputs: An JSON array of output objects used during step execution. This is the data your app agrees to
                 provide when your workflow step was executed.
             step_name: An optional field that can be used to override the step name that is shown in the Workflow
@@ -397,7 +404,8 @@ class AsyncWorkflowsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             token: Authentication token. Requires scope: ``workflow.steps:execute``
             content_type: Value sent with the request.
             outputs: Key-value object of outputs from your step. Keys of this object reflect the configured ``key``
-                properties of your /reference/workflows/workflow_step#output array from your ``workflow_step`` object.
+                properties of your https://api.slack.com/reference/workflows/workflow_step#output array from your
+                ``workflow_step`` object.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -407,7 +415,8 @@ class AsyncWorkflowsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             http_method="GET",
             url_template=self._server.default("/workflows.stepCompleted"),
             query_params=[
-                param[str]("workflow_step_execute_id", workflow_step_execute_id), param[str | None]("outputs", outputs)
+                param[str]("workflow_step_execute_id", workflow_step_execute_id),
+                param[str | None]("outputs", outputs),
             ],
             headers=[param[str]("token", token), param[ContentTypeOrStr]("Content-Type", content_type)],
             auth_scheme=self._auth.slack_auth,
@@ -470,7 +479,8 @@ class AsyncWorkflowsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             inputs: A JSON key-value map of inputs required from a user during configuration. This is the data your app
                 expects to receive when the workflow step starts. **Please note**: the embedded variable format is set
                 and replaced by the workflow system. You cannot create custom variables that will be replaced at
-                runtime. `Read more about variables in workflow steps here </workflows/steps#variables>`__.
+                runtime. `Read more about variables in workflow steps here
+                <https://api.slack.com/workflows/steps#variables>`__.
             outputs: An JSON array of output objects used during step execution. This is the data your app agrees to
                 provide when your workflow step was executed.
             step_name: An optional field that can be used to override the step name that is shown in the Workflow

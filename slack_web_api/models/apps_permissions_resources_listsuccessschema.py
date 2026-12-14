@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Literal
+
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
@@ -10,12 +12,12 @@ from .response_metadata import ResponseMetadata, ResponseMetadataDict
 class AppsPermissionsResourcesListsuccessschema(SdkBaseModel):
     """Schema for successful response apps.permissions.resources.list method"""
 
-    ok: bool
+    ok: Literal["True"] = "True"
     resources: list[Resource]
     response_metadata: Optional[ResponseMetadata] = UNSET
 
 
 class AppsPermissionsResourcesListsuccessschemaDict(TypedDict):
-    ok: bool
+    ok: Literal["True"]
     resources: list[ResourceDict]
     response_metadata: NotRequired[ResponseMetadataDict]

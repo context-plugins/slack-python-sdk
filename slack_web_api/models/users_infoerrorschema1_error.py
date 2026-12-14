@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Literal
+
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
@@ -11,10 +13,10 @@ class UsersInfoerrorschema1Error(SdkBaseModel):
 
     callstack: Optional[str] = UNSET
     error: UsersInfoErrorEnumOrStr
-    ok: bool
+    ok: Literal["False"] = "False"
 
 
 class UsersInfoerrorschema1ErrorDict(TypedDict):
     callstack: NotRequired[str]
     error: UsersInfoErrorEnumOrStr
-    ok: bool
+    ok: Literal["False"]

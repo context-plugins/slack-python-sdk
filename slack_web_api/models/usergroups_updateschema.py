@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Literal
+
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
@@ -9,10 +11,10 @@ from .subteam_usergroup_object import SubteamUsergroupObject, SubteamUsergroupOb
 class UsergroupsUpdateschema(SdkBaseModel):
     """Schema for successful response from usergroups.update method"""
 
-    ok: bool
+    ok: Literal["True"] = "True"
     usergroup: SubteamUsergroupObject
 
 
 class UsergroupsUpdateschemaDict(TypedDict):
-    ok: bool
+    ok: Literal["True"]
     usergroup: SubteamUsergroupObjectDict

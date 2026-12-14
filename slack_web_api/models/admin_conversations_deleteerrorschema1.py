@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Literal
+
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
@@ -10,9 +12,9 @@ class AdminConversationsDeleteerrorschema1(SdkBaseModel):
     """Schema for error response from admin.conversations.delete"""
 
     error: AdminConversationsDeleteErrorEnumOrStr
-    ok: bool
+    ok: Literal["False"] = "False"
 
 
 class AdminConversationsDeleteerrorschema1Dict(TypedDict):
     error: AdminConversationsDeleteErrorEnumOrStr
-    ok: bool
+    ok: Literal["False"]

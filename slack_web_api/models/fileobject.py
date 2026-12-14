@@ -40,7 +40,7 @@ class Fileobject(SdkBaseModel):
     original_w: Optional[int] = UNSET
     permalink: Optional[str] = UNSET
     permalink_public: Optional[str] = UNSET
-    pinned_info: Optional[Any] = UNSET
+    pinned_info: Optional[dict[str, Any]] = UNSET
     pinned_to: Optional[list[str]] = UNSET
     pretty_type: Optional[str] = UNSET
     preview: Optional[str] = UNSET
@@ -113,7 +113,7 @@ class FileobjectDict(TypedDict):
     original_w: NotRequired[int]
     permalink: NotRequired[str]
     permalink_public: NotRequired[str]
-    pinned_info: NotRequired[Any]
+    pinned_info: NotRequired[dict[str, Any]]
     pinned_to: NotRequired[list[str]]
     pretty_type: NotRequired[str]
     preview: NotRequired[str]

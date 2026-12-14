@@ -8,12 +8,12 @@ from ..core import UNSET, Optional, SdkBaseModel
 
 
 class Messageobject1(SdkBaseModel):
-    attachments: Optional[list[Any]] = UNSET
-    blocks: Optional[Any] = UNSET
+    attachments: Optional[list[dict[str, Any]]] = UNSET
+    blocks: Optional[dict[str, Any]] = UNSET
     text: str
 
 
 class Messageobject1Dict(TypedDict):
-    attachments: NotRequired[list[Any]]
-    blocks: NotRequired[Any]
+    attachments: NotRequired[list[dict[str, Any]]]
+    blocks: NotRequired[dict[str, Any]]
     text: str

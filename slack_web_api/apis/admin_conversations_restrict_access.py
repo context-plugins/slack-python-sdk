@@ -312,7 +312,9 @@ class AdminConversationsRestrictAccessWithRawResponse(SecuredRawResponse[RawClie
             http_method="GET",
             url_template=self._server.default("/admin.conversations.restrictAccess.listGroups"),
             query_params=[
-                param[str]("token", token), param[str]("channel_id", channel_id), param[str | None]("team_id", team_id)
+                param[str]("token", token),
+                param[str]("channel_id", channel_id),
+                param[str | None]("team_id", team_id),
             ],
             headers=[param[ContentTypeOrStr]("Content-Type", content_type)],
             auth_scheme=self._auth.slack_auth,
@@ -435,7 +437,9 @@ class AsyncAdminConversationsRestrictAccessWithRawResponse(
             http_method="GET",
             url_template=self._server.default("/admin.conversations.restrictAccess.listGroups"),
             query_params=[
-                param[str]("token", token), param[str]("channel_id", channel_id), param[str | None]("team_id", team_id)
+                param[str]("token", token),
+                param[str]("channel_id", channel_id),
+                param[str | None]("team_id", team_id),
             ],
             headers=[param[ContentTypeOrStr]("Content-Type", content_type)],
             auth_scheme=self._auth.slack_auth,

@@ -13,5 +13,5 @@ class Server:
     def default(self, path: str) -> UrlTemplate:
         return self.config.default.resolve(path)
 
-    def auth_server(self, path: str) -> UrlTemplate:
-        return self.config.auth_server.resolve(path)
+    def secondary(self, path: str) -> UrlTemplate:
+        return self.config.secondary.resolve(path)

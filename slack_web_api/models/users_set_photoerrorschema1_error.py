@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Literal
+
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
@@ -19,7 +21,7 @@ class UsersSetPhotoerrorschema1Error(SdkBaseModel):
     """possibly DEV/QA only"""
 
     error: UsersSetPhotoErrorEnumOrStr
-    ok: bool
+    ok: Literal["False"] = "False"
     time_ident: Optional[int] = UNSET
     """possibly DEV/QA only"""
 
@@ -29,5 +31,5 @@ class UsersSetPhotoerrorschema1ErrorDict(TypedDict):
     debug_step: NotRequired[str]
     dims: NotRequired[str]
     error: UsersSetPhotoErrorEnumOrStr
-    ok: bool
+    ok: Literal["False"]
     time_ident: NotRequired[int]

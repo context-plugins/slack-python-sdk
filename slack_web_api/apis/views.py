@@ -37,7 +37,8 @@ class Views:
 
         Args:
             trigger_id: Exchange a trigger to post to the user.
-            view: A `view payload </reference/surfaces/views>`__. This must be a JSON-encoded string.
+            view: A `view payload <https://api.slack.com/reference/surfaces/views>`__. This must be a JSON-encoded
+                string.
             token: Authentication token. Requires scope: ``none``
             content_type: Value sent with the request.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
@@ -66,7 +67,8 @@ class Views:
 
         Args:
             user_id: ``id`` of the user you want publish a view to.
-            view: A `view payload </reference/surfaces/views>`__. This must be a JSON-encoded string.
+            view: A `view payload <https://api.slack.com/reference/surfaces/views>`__. This must be a JSON-encoded
+                string.
             token: Authentication token. Requires scope: ``none``
             content_type: Value sent with the request.
             hash_: A string that represents view state to protect against possible race conditions.
@@ -97,7 +99,8 @@ class Views:
 
         Args:
             trigger_id: Exchange a trigger to post to the user.
-            view: A `view payload </reference/surfaces/views>`__. This must be a JSON-encoded string.
+            view: A `view payload <https://api.slack.com/reference/surfaces/views>`__. This must be a JSON-encoded
+                string.
             token: Authentication token. Requires scope: ``none``
             content_type: Value sent with the request.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
@@ -131,7 +134,8 @@ class Views:
             view_id: A unique identifier of the view to be updated. Either ``view_id`` or ``external_id`` is required.
             external_id: A unique identifier of the view set by the developer. Must be unique for all views on a team.
                 Max length of 255 characters. Either ``view_id`` or ``external_id`` is required.
-            view: A `view object </reference/surfaces/views>`__. This must be a JSON-encoded string.
+            view: A `view object <https://api.slack.com/reference/surfaces/views>`__. This must be a JSON-encoded
+                string.
             hash_: A string that represents view state to protect against possible race conditions.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
@@ -175,7 +179,8 @@ class AsyncViews:
 
         Args:
             trigger_id: Exchange a trigger to post to the user.
-            view: A `view payload </reference/surfaces/views>`__. This must be a JSON-encoded string.
+            view: A `view payload <https://api.slack.com/reference/surfaces/views>`__. This must be a JSON-encoded
+                string.
             token: Authentication token. Requires scope: ``none``
             content_type: Value sent with the request.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
@@ -206,7 +211,8 @@ class AsyncViews:
 
         Args:
             user_id: ``id`` of the user you want publish a view to.
-            view: A `view payload </reference/surfaces/views>`__. This must be a JSON-encoded string.
+            view: A `view payload <https://api.slack.com/reference/surfaces/views>`__. This must be a JSON-encoded
+                string.
             token: Authentication token. Requires scope: ``none``
             content_type: Value sent with the request.
             hash_: A string that represents view state to protect against possible race conditions.
@@ -237,7 +243,8 @@ class AsyncViews:
 
         Args:
             trigger_id: Exchange a trigger to post to the user.
-            view: A `view payload </reference/surfaces/views>`__. This must be a JSON-encoded string.
+            view: A `view payload <https://api.slack.com/reference/surfaces/views>`__. This must be a JSON-encoded
+                string.
             token: Authentication token. Requires scope: ``none``
             content_type: Value sent with the request.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
@@ -273,7 +280,8 @@ class AsyncViews:
             view_id: A unique identifier of the view to be updated. Either ``view_id`` or ``external_id`` is required.
             external_id: A unique identifier of the view set by the developer. Must be unique for all views on a team.
                 Max length of 255 characters. Either ``view_id`` or ``external_id`` is required.
-            view: A `view object </reference/surfaces/views>`__. This must be a JSON-encoded string.
+            view: A `view object <https://api.slack.com/reference/surfaces/views>`__. This must be a JSON-encoded
+                string.
             hash_: A string that represents view state to protect against possible race conditions.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
@@ -314,7 +322,8 @@ class ViewsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
         Args:
             trigger_id: Exchange a trigger to post to the user.
-            view: A `view payload </reference/surfaces/views>`__. This must be a JSON-encoded string.
+            view: A `view payload <https://api.slack.com/reference/surfaces/views>`__. This must be a JSON-encoded
+                string.
             token: Authentication token. Requires scope: ``none``
             content_type: Value sent with the request.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
@@ -347,7 +356,8 @@ class ViewsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
         Args:
             user_id: ``id`` of the user you want publish a view to.
-            view: A `view payload </reference/surfaces/views>`__. This must be a JSON-encoded string.
+            view: A `view payload <https://api.slack.com/reference/surfaces/views>`__. This must be a JSON-encoded
+                string.
             token: Authentication token. Requires scope: ``none``
             content_type: Value sent with the request.
             hash_: A string that represents view state to protect against possible race conditions.
@@ -380,7 +390,8 @@ class ViewsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
         Args:
             trigger_id: Exchange a trigger to post to the user.
-            view: A `view payload </reference/surfaces/views>`__. This must be a JSON-encoded string.
+            view: A `view payload <https://api.slack.com/reference/surfaces/views>`__. This must be a JSON-encoded
+                string.
             token: Authentication token. Requires scope: ``none``
             content_type: Value sent with the request.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
@@ -418,7 +429,8 @@ class ViewsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             view_id: A unique identifier of the view to be updated. Either ``view_id`` or ``external_id`` is required.
             external_id: A unique identifier of the view set by the developer. Must be unique for all views on a team.
                 Max length of 255 characters. Either ``view_id`` or ``external_id`` is required.
-            view: A `view object </reference/surfaces/views>`__. This must be a JSON-encoded string.
+            view: A `view object <https://api.slack.com/reference/surfaces/views>`__. This must be a JSON-encoded
+                string.
             hash_: A string that represents view state to protect against possible race conditions.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
@@ -456,7 +468,8 @@ class AsyncViewsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
 
         Args:
             trigger_id: Exchange a trigger to post to the user.
-            view: A `view payload </reference/surfaces/views>`__. This must be a JSON-encoded string.
+            view: A `view payload <https://api.slack.com/reference/surfaces/views>`__. This must be a JSON-encoded
+                string.
             token: Authentication token. Requires scope: ``none``
             content_type: Value sent with the request.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
@@ -489,7 +502,8 @@ class AsyncViewsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
 
         Args:
             user_id: ``id`` of the user you want publish a view to.
-            view: A `view payload </reference/surfaces/views>`__. This must be a JSON-encoded string.
+            view: A `view payload <https://api.slack.com/reference/surfaces/views>`__. This must be a JSON-encoded
+                string.
             token: Authentication token. Requires scope: ``none``
             content_type: Value sent with the request.
             hash_: A string that represents view state to protect against possible race conditions.
@@ -522,7 +536,8 @@ class AsyncViewsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
 
         Args:
             trigger_id: Exchange a trigger to post to the user.
-            view: A `view payload </reference/surfaces/views>`__. This must be a JSON-encoded string.
+            view: A `view payload <https://api.slack.com/reference/surfaces/views>`__. This must be a JSON-encoded
+                string.
             token: Authentication token. Requires scope: ``none``
             content_type: Value sent with the request.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
@@ -560,7 +575,8 @@ class AsyncViewsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             view_id: A unique identifier of the view to be updated. Either ``view_id`` or ``external_id`` is required.
             external_id: A unique identifier of the view set by the developer. Must be unique for all views on a team.
                 Max length of 255 characters. Either ``view_id`` or ``external_id`` is required.
-            view: A `view object </reference/surfaces/views>`__. This must be a JSON-encoded string.
+            view: A `view object <https://api.slack.com/reference/surfaces/views>`__. This must be a JSON-encoded
+                string.
             hash_: A string that represents view state to protect against possible race conditions.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.

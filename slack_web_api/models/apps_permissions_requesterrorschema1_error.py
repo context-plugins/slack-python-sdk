@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Literal
+
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
@@ -13,10 +15,10 @@ class AppsPermissionsRequesterrorschema1Error(SdkBaseModel):
     """Note: PHP callstack is only visible in dev/qa"""
 
     error: AppsPermissionsRequestErrorEnumOrStr
-    ok: bool
+    ok: Literal["False"] = "False"
 
 
 class AppsPermissionsRequesterrorschema1ErrorDict(TypedDict):
     callstack: NotRequired[str]
     error: AppsPermissionsRequestErrorEnumOrStr
-    ok: bool
+    ok: Literal["False"]

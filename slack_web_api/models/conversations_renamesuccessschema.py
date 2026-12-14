@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from typing_extensions import TypedDict
 
@@ -11,9 +11,9 @@ class ConversationsRenamesuccessschema(SdkBaseModel):
     """Schema for successful response from conversations.rename method"""
 
     channel: Any
-    ok: bool
+    ok: Literal["True"] = "True"
 
 
 class ConversationsRenamesuccessschemaDict(TypedDict):
     channel: Any
-    ok: bool
+    ok: Literal["True"]

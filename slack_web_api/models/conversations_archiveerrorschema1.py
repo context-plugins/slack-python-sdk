@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Literal
+
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
@@ -14,7 +16,7 @@ class ConversationsArchiveerrorschema1(SdkBaseModel):
 
     error: ConversationsArchiveErrorEnumOrStr
     needed: Optional[str] = UNSET
-    ok: bool
+    ok: Literal["False"] = "False"
     provided: Optional[str] = UNSET
 
 
@@ -22,5 +24,5 @@ class ConversationsArchiveerrorschema1Dict(TypedDict):
     callstack: NotRequired[str]
     error: ConversationsArchiveErrorEnumOrStr
     needed: NotRequired[str]
-    ok: bool
+    ok: Literal["False"]
     provided: NotRequired[str]

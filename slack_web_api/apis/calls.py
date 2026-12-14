@@ -60,7 +60,7 @@ class Calls:
                 user token, the ``created_by`` field is optional and defaults to the authed user of the token.
                 Otherwise, the field is required.
             users: The list of users to register as participants in the Call. `Read more on how to specify users here
-                </apis/calls#users>`__.
+                <https://api.slack.com/apis/calls#users>`__.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -99,7 +99,7 @@ class Calls:
         Args:
             token: Authentication token. Requires scope: ``calls:write``
             content_type: Value sent with the request.
-            id_: ``id`` returned when registering the call using the /methods/calls.add method.
+            id_: ``id`` returned when registering the call using the https://api.slack.com/methods/calls.add method.
             duration: Call duration in seconds
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
@@ -126,7 +126,7 @@ class Calls:
         """Returns information about a Call.
 
         Args:
-            id_: ``id`` of the Call returned by the /methods/calls.add method.
+            id_: ``id`` of the Call returned by the https://api.slack.com/methods/calls.add method.
             token: Authentication token. Requires scope: ``calls:read``
             content_type: Value sent with the request.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
@@ -153,9 +153,9 @@ class Calls:
         Args:
             token: Authentication token. Requires scope: ``calls:write``
             content_type: Value sent with the request.
-            id_: ``id`` returned by the /methods/calls.add method.
+            id_: ``id`` returned by the https://api.slack.com/methods/calls.add method.
             users: The list of users to add as participants in the Call. `Read more on how to specify users here
-                </apis/calls#users>`__.
+                <https://api.slack.com/apis/calls#users>`__.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -184,9 +184,9 @@ class Calls:
         Args:
             token: Authentication token. Requires scope: ``calls:write``
             content_type: Value sent with the request.
-            id_: ``id`` returned by the /methods/calls.add method.
+            id_: ``id`` returned by the https://api.slack.com/methods/calls.add method.
             users: The list of users to remove as participants in the Call. `Read more on how to specify users here
-                </apis/calls#users>`__.
+                <https://api.slack.com/apis/calls#users>`__.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -217,7 +217,7 @@ class Calls:
         Args:
             token: Authentication token. Requires scope: ``calls:write``
             content_type: Value sent with the request.
-            id_: ``id`` returned by the /methods/calls.add method.
+            id_: ``id`` returned by the https://api.slack.com/methods/calls.add method.
             title: The name of the Call.
             join_url: The URL required for a client to join the Call.
             desktop_app_join_url: When supplied, available Slack clients will attempt to directly launch the 3rd-party
@@ -284,7 +284,7 @@ class AsyncCalls:
                 user token, the ``created_by`` field is optional and defaults to the authed user of the token.
                 Otherwise, the field is required.
             users: The list of users to register as participants in the Call. `Read more on how to specify users here
-                </apis/calls#users>`__.
+                <https://api.slack.com/apis/calls#users>`__.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -323,7 +323,7 @@ class AsyncCalls:
         Args:
             token: Authentication token. Requires scope: ``calls:write``
             content_type: Value sent with the request.
-            id_: ``id`` returned when registering the call using the /methods/calls.add method.
+            id_: ``id`` returned when registering the call using the https://api.slack.com/methods/calls.add method.
             duration: Call duration in seconds
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
@@ -350,7 +350,7 @@ class AsyncCalls:
         """Returns information about a Call.
 
         Args:
-            id_: ``id`` of the Call returned by the /methods/calls.add method.
+            id_: ``id`` of the Call returned by the https://api.slack.com/methods/calls.add method.
             token: Authentication token. Requires scope: ``calls:read``
             content_type: Value sent with the request.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
@@ -379,9 +379,9 @@ class AsyncCalls:
         Args:
             token: Authentication token. Requires scope: ``calls:write``
             content_type: Value sent with the request.
-            id_: ``id`` returned by the /methods/calls.add method.
+            id_: ``id`` returned by the https://api.slack.com/methods/calls.add method.
             users: The list of users to add as participants in the Call. `Read more on how to specify users here
-                </apis/calls#users>`__.
+                <https://api.slack.com/apis/calls#users>`__.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -410,9 +410,9 @@ class AsyncCalls:
         Args:
             token: Authentication token. Requires scope: ``calls:write``
             content_type: Value sent with the request.
-            id_: ``id`` returned by the /methods/calls.add method.
+            id_: ``id`` returned by the https://api.slack.com/methods/calls.add method.
             users: The list of users to remove as participants in the Call. `Read more on how to specify users here
-                </apis/calls#users>`__.
+                <https://api.slack.com/apis/calls#users>`__.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -443,7 +443,7 @@ class AsyncCalls:
         Args:
             token: Authentication token. Requires scope: ``calls:write``
             content_type: Value sent with the request.
-            id_: ``id`` returned by the /methods/calls.add method.
+            id_: ``id`` returned by the https://api.slack.com/methods/calls.add method.
             title: The name of the Call.
             join_url: The URL required for a client to join the Call.
             desktop_app_join_url: When supplied, available Slack clients will attempt to directly launch the 3rd-party
@@ -507,7 +507,7 @@ class CallsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
                 user token, the ``created_by`` field is optional and defaults to the authed user of the token.
                 Otherwise, the field is required.
             users: The list of users to register as participants in the Call. `Read more on how to specify users here
-                </apis/calls#users>`__.
+                <https://api.slack.com/apis/calls#users>`__.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -551,7 +551,7 @@ class CallsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         Args:
             token: Authentication token. Requires scope: ``calls:write``
             content_type: Value sent with the request.
-            id_: ``id`` returned when registering the call using the /methods/calls.add method.
+            id_: ``id`` returned when registering the call using the https://api.slack.com/methods/calls.add method.
             duration: Call duration in seconds
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
@@ -584,7 +584,7 @@ class CallsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         """Returns information about a Call.
 
         Args:
-            id_: ``id`` of the Call returned by the /methods/calls.add method.
+            id_: ``id`` of the Call returned by the https://api.slack.com/methods/calls.add method.
             token: Authentication token. Requires scope: ``calls:read``
             content_type: Value sent with the request.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
@@ -617,9 +617,9 @@ class CallsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         Args:
             token: Authentication token. Requires scope: ``calls:write``
             content_type: Value sent with the request.
-            id_: ``id`` returned by the /methods/calls.add method.
+            id_: ``id`` returned by the https://api.slack.com/methods/calls.add method.
             users: The list of users to add as participants in the Call. `Read more on how to specify users here
-                </apis/calls#users>`__.
+                <https://api.slack.com/apis/calls#users>`__.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -654,9 +654,9 @@ class CallsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         Args:
             token: Authentication token. Requires scope: ``calls:write``
             content_type: Value sent with the request.
-            id_: ``id`` returned by the /methods/calls.add method.
+            id_: ``id`` returned by the https://api.slack.com/methods/calls.add method.
             users: The list of users to remove as participants in the Call. `Read more on how to specify users here
-                </apis/calls#users>`__.
+                <https://api.slack.com/apis/calls#users>`__.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -693,7 +693,7 @@ class CallsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         Args:
             token: Authentication token. Requires scope: ``calls:write``
             content_type: Value sent with the request.
-            id_: ``id`` returned by the /methods/calls.add method.
+            id_: ``id`` returned by the https://api.slack.com/methods/calls.add method.
             title: The name of the Call.
             join_url: The URL required for a client to join the Call.
             desktop_app_join_url: When supplied, available Slack clients will attempt to directly launch the 3rd-party
@@ -758,7 +758,7 @@ class AsyncCallsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
                 user token, the ``created_by`` field is optional and defaults to the authed user of the token.
                 Otherwise, the field is required.
             users: The list of users to register as participants in the Call. `Read more on how to specify users here
-                </apis/calls#users>`__.
+                <https://api.slack.com/apis/calls#users>`__.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -802,7 +802,7 @@ class AsyncCallsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         Args:
             token: Authentication token. Requires scope: ``calls:write``
             content_type: Value sent with the request.
-            id_: ``id`` returned when registering the call using the /methods/calls.add method.
+            id_: ``id`` returned when registering the call using the https://api.slack.com/methods/calls.add method.
             duration: Call duration in seconds
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
@@ -835,7 +835,7 @@ class AsyncCallsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         """Returns information about a Call.
 
         Args:
-            id_: ``id`` of the Call returned by the /methods/calls.add method.
+            id_: ``id`` of the Call returned by the https://api.slack.com/methods/calls.add method.
             token: Authentication token. Requires scope: ``calls:read``
             content_type: Value sent with the request.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
@@ -868,9 +868,9 @@ class AsyncCallsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         Args:
             token: Authentication token. Requires scope: ``calls:write``
             content_type: Value sent with the request.
-            id_: ``id`` returned by the /methods/calls.add method.
+            id_: ``id`` returned by the https://api.slack.com/methods/calls.add method.
             users: The list of users to add as participants in the Call. `Read more on how to specify users here
-                </apis/calls#users>`__.
+                <https://api.slack.com/apis/calls#users>`__.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -905,9 +905,9 @@ class AsyncCallsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         Args:
             token: Authentication token. Requires scope: ``calls:write``
             content_type: Value sent with the request.
-            id_: ``id`` returned by the /methods/calls.add method.
+            id_: ``id`` returned by the https://api.slack.com/methods/calls.add method.
             users: The list of users to remove as participants in the Call. `Read more on how to specify users here
-                </apis/calls#users>`__.
+                <https://api.slack.com/apis/calls#users>`__.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -944,7 +944,7 @@ class AsyncCallsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         Args:
             token: Authentication token. Requires scope: ``calls:write``
             content_type: Value sent with the request.
-            id_: ``id`` returned by the /methods/calls.add method.
+            id_: ``id`` returned by the https://api.slack.com/methods/calls.add method.
             title: The name of the Call.
             join_url: The URL required for a client to join the Call.
             desktop_app_join_url: When supplied, available Slack clients will attempt to directly launch the 3rd-party

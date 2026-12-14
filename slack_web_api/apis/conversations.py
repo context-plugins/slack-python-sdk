@@ -120,7 +120,8 @@ class Conversations:
                 count and statuses.
 
         Returns:
-            If successful, the command returns a rather stark `conversation object </types/conversation>`__
+            If successful, the command returns a rather stark `conversation object
+            <https://api.slack.com/types/conversation>`__
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
@@ -742,7 +743,8 @@ class AsyncConversations:
                 count and statuses.
 
         Returns:
-            If successful, the command returns a rather stark `conversation object </types/conversation>`__
+            If successful, the command returns a rather stark `conversation object
+            <https://api.slack.com/types/conversation>`__
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""

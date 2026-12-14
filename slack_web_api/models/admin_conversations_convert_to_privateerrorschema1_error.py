@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Literal
+
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
@@ -10,9 +12,9 @@ class AdminConversationsConvertToPrivateerrorschema1Error(SdkBaseModel):
     """Schema for error response from admin.conversations.convertToPrivate"""
 
     error: AdminConversationsConvertToPrivateErrorEnumOrStr
-    ok: bool
+    ok: Literal["False"] = "False"
 
 
 class AdminConversationsConvertToPrivateerrorschema1ErrorDict(TypedDict):
     error: AdminConversationsConvertToPrivateErrorEnumOrStr
-    ok: bool
+    ok: Literal["False"]

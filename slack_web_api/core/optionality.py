@@ -27,7 +27,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import Any, ClassVar, Final, Literal, TypeAlias, TypeVar, cast, final
 
-from pydantic import BaseModel, GetCoreSchemaHandler
+from pydantic import BaseModel, GetCoreSchemaHandler, RootModel
 from pydantic_core import PydanticSerializationUnexpectedValue, core_schema
 
 
@@ -125,6 +125,12 @@ def strip_unset(value: object, dumped: DumpedT) -> DumpedT:
     ``mode="json"`` dump) so a field that dumped as ``None`` only because it defaulted to
     ``UNSET`` is omitted, while one explicitly set to ``None`` stays ``null``.
 
+    A model's additional properties are walked as its fields are: a model-valued extra carries
+    its own untouched fields, and they are dropped under the key the extra arrived with.
+
+    A root model dumps as its root, not as a mapping of fields, so its root is walked against the
+    dump instead -- an ``Unknown`` holding a string, a number or a list comes back as it arrived.
+
     The mapping branch pairs the two by *key* rather than by position, because ``mode="json"``
     renders a non-``str`` key as text (``{1: "x"}`` dumps as ``{"1": "x"}``): an entry the dump
     renamed keeps its dumped form instead of misaligning the walk. ``list`` and ``dict`` are the
@@ -143,6 +149,8 @@ def strip_unset(value: object, dumped: DumpedT) -> DumpedT:
 
     Returns:
         ``dumped`` with every never-touched key removed, in the shape it arrived in."""
+    if isinstance(value, RootModel):
+        return strip_unset(value.root, dumped)
     if isinstance(value, BaseModel):
         result = dict(cast(Any, dumped))
         for name, field in type(value).model_fields.items():
@@ -156,6 +164,9 @@ def strip_unset(value: object, dumped: DumpedT) -> DumpedT:
                 del result[key]
             else:
                 result[key] = strip_unset(attr, result[key])
+        for key, extra in (value.__pydantic_extra__ or {}).items():
+            if key in result:
+                result[key] = strip_unset(extra, result[key])
         return cast(DumpedT, result)
     if isinstance(value, list) and isinstance(dumped, list):
         stripped = [strip_unset(item, d) for item, d in zip(value, dumped, strict=True)]

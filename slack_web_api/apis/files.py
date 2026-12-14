@@ -510,7 +510,7 @@ class Files:
             token: Authentication token. Requires scope: ``files:write:user``
             file: File contents via ``multipart/form-data``. If omitting this parameter, you must submit ``content``.
             content: File contents via a POST variable. If omitting this parameter, you must provide a ``file``.
-            filetype: A `file type </types/file#file_types>`__ identifier.
+            filetype: A `file type <https://api.slack.com/types/file#file_types>`__ identifier.
             filename: Filename of file.
             title: Title of file.
             initial_comment: The message text introducing the file in specified ``channels``.
@@ -1028,7 +1028,7 @@ class AsyncFiles:
             token: Authentication token. Requires scope: ``files:write:user``
             file: File contents via ``multipart/form-data``. If omitting this parameter, you must submit ``content``.
             content: File contents via a POST variable. If omitting this parameter, you must provide a ``file``.
-            filetype: A `file type </types/file#file_types>`__ identifier.
+            filetype: A `file type <https://api.slack.com/types/file#file_types>`__ identifier.
             filename: Filename of file.
             title: Title of file.
             initial_comment: The message text introducing the file in specified ``channels``.
@@ -1591,7 +1591,7 @@ class FilesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             token: Authentication token. Requires scope: ``files:write:user``
             file: File contents via ``multipart/form-data``. If omitting this parameter, you must submit ``content``.
             content: File contents via a POST variable. If omitting this parameter, you must provide a ``file``.
-            filetype: A `file type </types/file#file_types>`__ identifier.
+            filetype: A `file type <https://api.slack.com/types/file#file_types>`__ identifier.
             filename: Filename of file.
             title: Title of file.
             initial_comment: The message text introducing the file in specified ``channels``.
@@ -2152,7 +2152,7 @@ class AsyncFilesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             token: Authentication token. Requires scope: ``files:write:user``
             file: File contents via ``multipart/form-data``. If omitting this parameter, you must submit ``content``.
             content: File contents via a POST variable. If omitting this parameter, you must provide a ``file``.
-            filetype: A `file type </types/file#file_types>`__ identifier.
+            filetype: A `file type <https://api.slack.com/types/file#file_types>`__ identifier.
             filename: Filename of file.
             title: Title of file.
             initial_comment: The message text introducing the file in specified ``channels``.
